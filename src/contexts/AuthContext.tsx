@@ -113,7 +113,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       setUser(userToStore);
 
-      toast.success(`Bienvenido, ${userToStore.nombre || userToStore.username || ''}`);
       return userToStore;
     } catch (err: any) {
       console.error('Error login:', err?.response || err);

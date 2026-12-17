@@ -307,7 +307,7 @@ const GestionReportes = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Reporte
               </Button>

@@ -327,7 +327,7 @@ const GestionFinanzas = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Movimiento
               </Button>
@@ -358,7 +358,6 @@ const GestionFinanzas = () => {
             hint="Movimientos de ingreso"
             icon={TrendingUp}
             tone="success"
-            valueClassName="text-success"
           />
           <KpiCard
             label="Total costos"
@@ -366,7 +365,6 @@ const GestionFinanzas = () => {
             hint="Movimientos de costo"
             icon={TrendingDown}
             tone="destructive"
-            valueClassName="text-destructive"
           />
           <KpiCard
             className="col-span-2 lg:col-span-1"
@@ -375,7 +373,6 @@ const GestionFinanzas = () => {
             hint="Ingresos menos costos"
             icon={Wallet}
             tone={totalIngresos - totalCostos >= 0 ? "violet" : "destructive"}
-            valueClassName={totalIngresos - totalCostos >= 0 ? "text-success" : "text-destructive"}
           />
         </div>
 
@@ -383,7 +380,7 @@ const GestionFinanzas = () => {
           <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Movimientos financieros</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">{filteredFinanzas.length} movimientos registrados</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{filteredFinanzas.length} movimientos registrados</p>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
@@ -405,7 +402,7 @@ const GestionFinanzas = () => {
               <>
               <div className="space-y-3 md:hidden">
                 {filteredFinanzas.map((finanza) => (
-                  <div key={finanza.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                  <div key={finanza.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-foreground">{finanza.descripcion}</p>

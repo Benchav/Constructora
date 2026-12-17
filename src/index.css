@@ -2,139 +2,145 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design system de ConstructERP.
-   Todos los colores se definen en HSL para poder componerlos con opacidad. */
+/* ConstructERP — sistema visual CRM premium.
+   Neutro editorial (tinta/pizarra) + un único acento funcional (cobalto).
+   El color se reserva para estado y datos; la jerarquía la da tipografía y densidad. */
 
 @layer base {
   :root {
-    --background: 216 33% 97%;
-    --foreground: 222 47% 11%;
+    --background: 220 20% 97%;
+    --foreground: 224 24% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 224 24% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 224 24% 10%;
 
-    /* Azul marino de marca */
-    --primary: 219 76% 32%;
+    /* Primario = tinta (botones y acciones principales) */
+    --primary: 224 24% 12%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 214 32% 94%;
-    --secondary-foreground: 222 47% 14%;
+    --secondary: 220 16% 94%;
+    --secondary-foreground: 224 24% 12%;
 
-    --muted: 214 32% 95%;
-    --muted-foreground: 217 16% 44%;
+    --muted: 220 18% 95%;
+    --muted-foreground: 220 10% 42%;
 
-    /* Superficie de hover/activo de shadcn (gris, no color de marca) */
-    --accent: 214 32% 94%;
-    --accent-foreground: 222 47% 14%;
+    /* Superficie de hover de shadcn (neutra, nunca color de marca) */
+    --accent: 220 16% 94%;
+    --accent-foreground: 224 24% 12%;
 
-    --destructive: 0 72% 46%;
+    --destructive: 0 66% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 216 24% 88%;
-    --input: 216 24% 85%;
-    --ring: 219 76% 32%;
+    --border: 220 14% 90%;
+    --input: 220 14% 86%;
+    --ring: 221 80% 52%;
 
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
-    --success: 158 64% 34%;
+    --success: 152 55% 32%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 32 95% 44%;
+    --warning: 30 86% 40%;
     --warning-foreground: 0 0% 100%;
 
-    --violet: 262 72% 56%;
+    /* Acento funcional único */
+    --cobalt: 221 80% 52%;
+    --cobalt-foreground: 0 0% 100%;
+
+    --violet: 252 32% 44%;
     --violet-foreground: 0 0% 100%;
 
-    --cyan: 192 84% 40%;
+    --cyan: 194 62% 34%;
     --cyan-foreground: 0 0% 100%;
 
-    --rose: 340 76% 52%;
+    --rose: 340 48% 44%;
     --rose-foreground: 0 0% 100%;
 
-    /* Tokens de marca para superficies oscuras */
-    --brand: 213 94% 74%;
-    --brand-accent: 36 96% 58%;
+    --brand: 213 90% 72%;
+    --brand-accent: 36 92% 58%;
 
-    --sidebar-background: 219 47% 12%;
-    --sidebar-foreground: 213 30% 86%;
-    --sidebar-primary: 36 96% 58%;
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 218 38% 19%;
+    --sidebar-background: 224 24% 8%;
+    --sidebar-foreground: 220 12% 72%;
+    --sidebar-primary: 221 80% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 18% 13%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 218 32% 20%;
-    --sidebar-ring: 36 96% 58%;
+    --sidebar-border: 224 16% 14%;
+    --sidebar-ring: 221 80% 60%;
 
-    --chart-1: 217 91% 55%;
-    --chart-2: 36 96% 54%;
-    --chart-3: 158 72% 38%;
-    --chart-4: 262 72% 60%;
-    --chart-5: 192 84% 44%;
+    /* Gráficos: una sola familia (tinta → cobalto → pizarra) */
+    --chart-1: 222 24% 16%;
+    --chart-2: 221 80% 52%;
+    --chart-3: 220 12% 58%;
+    --chart-4: 220 14% 78%;
+    --chart-5: 152 45% 36%;
   }
 
   .dark {
-    --background: 222 40% 8%;
-    --foreground: 213 30% 95%;
+    --background: 224 24% 7%;
+    --foreground: 220 16% 94%;
 
-    --card: 222 36% 11%;
-    --card-foreground: 213 30% 95%;
+    --card: 224 22% 10%;
+    --card-foreground: 220 16% 94%;
 
-    --popover: 222 36% 11%;
-    --popover-foreground: 213 30% 95%;
+    --popover: 224 22% 10%;
+    --popover-foreground: 220 16% 94%;
 
-    --primary: 213 84% 60%;
-    --primary-foreground: 222 47% 8%;
+    --primary: 220 16% 94%;
+    --primary-foreground: 224 24% 8%;
 
-    --secondary: 220 30% 17%;
-    --secondary-foreground: 213 30% 95%;
+    --secondary: 224 16% 15%;
+    --secondary-foreground: 220 16% 94%;
 
-    --muted: 220 30% 16%;
-    --muted-foreground: 215 16% 65%;
+    --muted: 224 16% 14%;
+    --muted-foreground: 220 10% 62%;
 
-    --accent: 220 30% 18%;
-    --accent-foreground: 213 30% 95%;
+    --accent: 224 16% 16%;
+    --accent-foreground: 220 16% 94%;
 
-    --destructive: 0 68% 52%;
+    --destructive: 0 64% 54%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 26% 20%;
-    --input: 220 26% 22%;
-    --ring: 213 84% 60%;
+    --border: 224 14% 18%;
+    --input: 224 14% 22%;
+    --ring: 221 84% 62%;
 
-    --success: 158 60% 44%;
-    --success-foreground: 0 0% 100%;
+    --success: 152 50% 42%;
+    --success-foreground: 224 24% 8%;
 
-    --warning: 32 95% 54%;
-    --warning-foreground: 222 47% 8%;
+    --warning: 30 84% 52%;
+    --warning-foreground: 224 24% 8%;
 
-    --violet: 262 80% 68%;
-    --violet-foreground: 222 47% 8%;
+    --cobalt: 221 84% 64%;
+    --cobalt-foreground: 224 24% 8%;
 
-    --cyan: 190 82% 54%;
-    --cyan-foreground: 222 47% 8%;
+    --violet: 252 48% 66%;
+    --violet-foreground: 224 24% 8%;
+    --cyan: 194 56% 52%;
+    --cyan-foreground: 224 24% 8%;
+    --rose: 340 56% 60%;
+    --rose-foreground: 224 24% 8%;
 
-    --rose: 340 80% 64%;
-    --rose-foreground: 222 47% 8%;
+    --brand: 213 90% 76%;
+    --brand-accent: 36 92% 62%;
 
-    --brand: 213 94% 76%;
-    --brand-accent: 36 96% 62%;
-
-    --sidebar-background: 222 42% 8%;
-    --sidebar-foreground: 213 30% 86%;
-    --sidebar-primary: 36 96% 58%;
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 220 32% 15%;
+    --sidebar-background: 224 24% 6%;
+    --sidebar-foreground: 220 12% 68%;
+    --sidebar-primary: 221 84% 64%;
+    --sidebar-primary-foreground: 224 24% 8%;
+    --sidebar-accent: 224 16% 12%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 220 26% 16%;
-    --sidebar-ring: 36 96% 58%;
+    --sidebar-border: 224 14% 12%;
+    --sidebar-ring: 221 84% 64%;
 
-    --chart-1: 213 94% 68%;
-    --chart-2: 36 96% 60%;
-    --chart-3: 158 64% 50%;
-    --chart-4: 262 82% 72%;
-    --chart-5: 190 85% 58%;
+    --chart-1: 220 16% 90%;
+    --chart-2: 221 84% 64%;
+    --chart-3: 220 10% 54%;
+    --chart-4: 220 12% 36%;
+    --chart-5: 152 50% 48%;
   }
 }
 
@@ -150,6 +156,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
 
@@ -158,12 +165,12 @@
   h3,
   h4,
   .font-display {
-    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.015em;
+    font-family: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.16);
+    background: hsl(var(--cobalt) / 0.16);
     color: hsl(var(--foreground));
   }
 
@@ -174,64 +181,41 @@
 }
 
 @layer utilities {
-  /* Patrón de plano técnico para paneles oscuros */
+  /* Retícula técnica tenue para paneles oscuros */
   .bg-blueprint {
     background-image:
-      linear-gradient(hsl(var(--brand) / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--brand) / 0.07) 1px, transparent 1px);
+      linear-gradient(hsl(0 0% 100% / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(0 0% 100% / 0.035) 1px, transparent 1px);
     background-size: 44px 44px;
   }
 
   .bg-sidebar-panel {
-    background:
-      radial-gradient(90% 55% at 0% 0%, hsl(221 84% 38% / 0.75) 0%, transparent 62%),
-      radial-gradient(70% 45% at 100% 32%, hsl(190 85% 40% / 0.22) 0%, transparent 60%),
-      radial-gradient(60% 40% at 0% 100%, hsl(36 96% 54% / 0.14) 0%, transparent 60%),
-      linear-gradient(180deg, hsl(224 50% 12%) 0%, hsl(222 47% 8%) 100%);
-  }
-
-  /* Fondo con halos de color muy suaves para el área de trabajo */
-  .bg-aurora {
-    background-image:
-      radial-gradient(55% 45% at 8% 0%, hsl(217 91% 60% / 0.10) 0%, transparent 60%),
-      radial-gradient(45% 40% at 100% 4%, hsl(36 96% 58% / 0.09) 0%, transparent 60%),
-      radial-gradient(50% 45% at 65% 100%, hsl(262 72% 56% / 0.07) 0%, transparent 65%);
-  }
-
-  .bg-gradient-brand {
-    background-image: linear-gradient(135deg, hsl(222 76% 24%) 0%, hsl(219 76% 36%) 48%, hsl(198 86% 42%) 100%);
-  }
-
-  .bg-gradient-accent {
-    background-image: linear-gradient(135deg, hsl(36 96% 58%) 0%, hsl(22 92% 54%) 100%);
-  }
-
-  .text-gradient-brand {
-    background-image: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(217 91% 52%) 45%, hsl(190 85% 42%) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .pb-safe {
-    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, hsl(224 24% 9%) 0%, hsl(224 26% 6%) 100%);
   }
 
   .page-enter {
-    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card-hover;
+    @apply transition-colors duration-200 hover:border-foreground/20 hover:shadow-card-hover;
   }
 
   .tabular {
     font-variant-numeric: tabular-nums;
   }
 
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
   .sidebar-scroll {
     scrollbar-width: thin;
-    scrollbar-color: hsl(0 0% 100% / 0.16) transparent;
+    scrollbar-color: hsl(0 0% 100% / 0.14) transparent;
   }
 
   .sidebar-scroll::-webkit-scrollbar {
@@ -243,19 +227,37 @@
   }
 
   .sidebar-scroll::-webkit-scrollbar-thumb {
-    background: hsl(0 0% 100% / 0.14);
+    background: hsl(0 0% 100% / 0.12);
     border-radius: 999px;
   }
 
-  .text-balance {
-    text-wrap: balance;
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .thin-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-border bg-muted px-1 font-mono text-[10px] font-medium text-muted-foreground;
   }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -263,43 +265,6 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-/* Respeta la preferencia de movimiento reducido */
 /* En móvil/tablet, los toasts se elevan por encima de la navegación inferior */
 @media (max-width: 1023px) {
   [data-sonner-toaster] {

@@ -266,7 +266,7 @@ const GestionInventario = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Item
               </Button>
@@ -337,7 +337,7 @@ const GestionInventario = () => {
           <CardHeader className="flex flex-col gap-3 space-y-0">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle>Inventario de la obra</CardTitle>
-              <p className="text-sm text-muted-foreground">{inventarioFiltrado.length} items visibles</p>
+              <p className="text-[13px] text-muted-foreground">{inventarioFiltrado.length} items visibles</p>
             </div>
             <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
@@ -382,7 +382,7 @@ const GestionInventario = () => {
                   const stock = item.stock ?? 0;
                   const estado = stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal';
                   return (
-                    <div key={item.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div key={item.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-foreground">{item.item}</p>

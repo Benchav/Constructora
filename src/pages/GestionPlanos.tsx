@@ -249,7 +249,7 @@ const GestionPlanos = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Plano
               </Button>
@@ -271,7 +271,7 @@ const GestionPlanos = () => {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-baseline gap-2">
             <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Biblioteca de planos</h2>
-            <span className="text-sm text-muted-foreground">{filteredPlanos.length} documentos</span>
+            <span className="text-[13px] text-muted-foreground">{filteredPlanos.length} documentos</span>
           </div>
           <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />

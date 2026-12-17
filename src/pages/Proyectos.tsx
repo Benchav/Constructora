@@ -83,7 +83,7 @@ const Proyectos = () => {
                   aria-label="Buscar proyectos"
                 />
               </div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 {filtered.length} de {proyectos.length} proyectos
               </p>
             </div>
@@ -114,42 +114,46 @@ const Proyectos = () => {
                     }}
                     className="card-hover group cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
-                    <div className="relative h-24 bg-gradient-to-br from-primary via-primary to-[hsl(219_76%_22%)]">
-                      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-                      <Building2 className="absolute right-4 top-4 h-10 w-10 text-white/15" aria-hidden="true" />
-                      <div className="absolute bottom-3 left-5">
-                        <Badge variant="outline" className={proyecto.estado === 'En Curso' ? "border-white/25 bg-white/10 text-white backdrop-blur" : "border-emerald-300/40 bg-emerald-400/25 text-emerald-50 backdrop-blur"}>
+                    <CardContent className="space-y-4 p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
+                            <Building2 className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <h2 className="truncate font-display text-[15px] font-semibold tracking-[-0.01em] text-foreground transition-colors group-hover:text-cobalt">
+                              {proyecto.nombre}
+                            </h2>
+                            <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                              <MapPin className="h-3.5 w-3.5 shrink-0" />
+                              {proyecto.ubicacion}
+                            </p>
+                          </div>
+                        </div>
+                        <Badge
+                          variant="outline"
+                          className={proyecto.estado === 'En Curso' ? "shrink-0 border-cobalt/25 bg-cobalt/10 text-cobalt" : "shrink-0 border-success/25 bg-success/10 text-success"}
+                        >
                           {proyecto.estado}
                         </Badge>
                       </div>
-                    </div>
-                    <CardContent className="space-y-4 p-5">
-                      <div>
-                        <h2 className="font-display text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                          {proyecto.nombre}
-                        </h2>
-                        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                          <MapPin className="h-3.5 w-3.5 shrink-0" />
-                          {proyecto.ubicacion}
-                        </p>
-                      </div>
 
                       <div>
-                        <div className="mb-1.5 flex items-center justify-between text-xs">
-                          <span className="font-medium text-muted-foreground">Avance de obra</span>
-                          <span className="tabular font-bold text-foreground">{proyecto.avance}%</span>
+                        <div className="mb-2 flex items-center justify-between text-xs">
+                          <span className="text-muted-foreground">Avance de obra</span>
+                          <span className="tabular font-medium text-foreground">{proyecto.avance}%</span>
                         </div>
-                        <Progress value={proyecto.avance} className="h-2" />
+                        <Progress value={proyecto.avance} />
                       </div>
 
                       <div className="flex items-end justify-between border-t border-border/70 pt-3">
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Presupuesto</p>
-                          <p className="tabular font-display text-lg font-bold text-foreground">
+                          <p className="text-[10px] font-medium uppercase tracking-[0.07em] text-muted-foreground">Presupuesto</p>
+                          <p className="tabular mt-1 font-display text-[18px] font-semibold leading-none text-foreground">
                             ${(proyecto.presupuesto / 1_000_000).toFixed(1)}M
                           </p>
                         </div>
-                        <span className="flex items-center gap-1 text-xs font-semibold text-primary">
+                        <span className="flex items-center gap-1 text-[12px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
                           Ver detalle
                           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                         </span>

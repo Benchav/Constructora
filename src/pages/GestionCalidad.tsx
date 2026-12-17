@@ -339,7 +339,7 @@ const GestionCalidad = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva Inspección
               </Button>
@@ -364,15 +364,15 @@ const GestionCalidad = () => {
         />
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <KpiCard label="Total aprobadas" value={totalAprobadas} hint="Inspecciones sin observaciones" icon={CheckCircle} tone="success" valueClassName="text-success" />
-          <KpiCard label="Observaciones / rechazos" value={resultadosCriticos} hint="Requieren corrección" icon={AlertTriangle} tone="destructive" valueClassName="text-destructive" />
+          <KpiCard label="Total aprobadas" value={totalAprobadas} hint="Inspecciones sin observaciones" icon={CheckCircle} tone="success" />
+          <KpiCard label="Observaciones / rechazos" value={resultadosCriticos} hint="Requieren corrección" icon={AlertTriangle} tone="destructive" />
         </div>
 
         <Card>
           <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Historial de inspecciones</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">{filteredInspecciones.length} inspecciones registradas</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{filteredInspecciones.length} inspecciones registradas</p>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
@@ -394,7 +394,7 @@ const GestionCalidad = () => {
               <>
               <div className="space-y-3 md:hidden">
                 {filteredInspecciones.map((i) => (
-                  <div key={i.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                  <div key={i.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-foreground">{i.fase}</p>
@@ -404,7 +404,7 @@ const GestionCalidad = () => {
                       </div>
                       {renderResultadoBadge(i.resultado)}
                     </div>
-                    {i.observaciones && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{i.observaciones}</p>}
+                    {i.observaciones && <p className="mt-2 line-clamp-2 text-[13px] text-muted-foreground">{i.observaciones}</p>}
                     <div className="mt-3 flex justify-end gap-2 border-t border-border/60 pt-3">
                       <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(i)} aria-label="Editar inspección">
                         <Pencil className="h-4 w-4" />
@@ -441,7 +441,7 @@ const GestionCalidad = () => {
                         <TableCell>{getProjectName(i.proyectoId)}</TableCell>
                         <TableCell className="font-medium">{i.fase}</TableCell>
                         <TableCell>{renderResultadoBadge(i.resultado)}</TableCell>
-                        <TableCell className="text-sm text-muted-foreground max-w-xs truncate" title={i.observaciones}>{i.observaciones}</TableCell>
+                        <TableCell className="text-[13px] text-muted-foreground max-w-xs truncate" title={i.observaciones}>{i.observaciones}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
                             <Button variant="outline" size="icon" onClick={() => handleEdit(i)} title="Editar inspección" aria-label="Editar inspección">

@@ -102,7 +102,7 @@ const ProyectoDetalle = () => {
       <DashboardLayout>
         <div className="space-y-6">
           {backButton}
-          <div className="h-48 animate-pulse rounded-2xl border border-border/60 bg-card" />
+          <div className="h-48 animate-pulse rounded-xl border border-border bg-card" />
           <LoadingState variant="cards" label="Cargando detalle del proyecto…" />
         </div>
       </DashboardLayout>
@@ -134,44 +134,41 @@ const ProyectoDetalle = () => {
       <div className="space-y-6">
         {backButton}
 
-        <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card">
-          <div className="relative bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(194_88%_32%)] px-6 py-6">
-            <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-brand-accent/30 blur-3xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-cyan-300/25 blur-3xl" aria-hidden="true" />
-            <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-            <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-              <div className="min-w-0">
-                <Badge variant="outline" className="mb-2 border-white/25 bg-white/10 text-white backdrop-blur">
-                  {proyecto.estado}
-                </Badge>
-                <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{proyecto.nombre}</h1>
-                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/70">
-                  <MapPin className="h-4 w-4" />
-                  {proyecto.ubicacion}
+        <Card className="overflow-hidden">
+          <div className="flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-start md:justify-between">
+            <div className="min-w-0">
+              <Badge variant="outline" className="border-cobalt/25 bg-cobalt/10 text-cobalt">
+                {proyecto.estado}
+              </Badge>
+              <h1 className="mt-3 font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground sm:text-[28px]">
+                {proyecto.nombre}
+              </h1>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                <MapPin className="h-4 w-4" />
+                {proyecto.ubicacion}
+              </p>
+            </div>
+            <div className="grid shrink-0 grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
+              <div className="bg-card px-5 py-3.5">
+                <p className="text-[10px] font-medium uppercase tracking-[0.07em] text-muted-foreground">Avance</p>
+                <p className="tabular mt-1.5 font-display text-[22px] font-semibold leading-none text-foreground">{proyecto.avance}%</p>
+              </div>
+              <div className="bg-card px-5 py-3.5">
+                <p className="text-[10px] font-medium uppercase tracking-[0.07em] text-muted-foreground">Presupuesto</p>
+                <p className="tabular mt-1.5 font-display text-[22px] font-semibold leading-none text-foreground">
+                  ${(proyecto.presupuesto / 1000000).toFixed(1)}M
                 </p>
               </div>
-              <div className="flex gap-3">
-                <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-center backdrop-blur">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">Avance</p>
-                  <p className="tabular font-display text-2xl font-bold text-white">{proyecto.avance}%</p>
-                </div>
-                <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-center backdrop-blur">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">Presupuesto</p>
-                  <p className="tabular font-display text-2xl font-bold text-brand-accent">
-                    ${(proyecto.presupuesto / 1000000).toFixed(1)}M
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
-          <div className="px-6 py-4">
-            <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-muted-foreground">
-              <span>Progreso de obra</span>
-              <span className="tabular font-semibold text-foreground">{proyecto.avance}%</span>
+          <div className="border-t border-border/70 px-5 py-4 sm:px-6">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">Progreso de obra</span>
+              <span className="tabular font-medium text-foreground">{proyecto.avance}%</span>
             </div>
-            <Progress value={proyecto.avance} className="h-2.5" />
+            <Progress value={proyecto.avance} />
           </div>
-        </div>
+        </Card>
 
         <Tabs defaultValue="resumen" className="w-full">
           <TabsList className="grid h-auto w-full grid-cols-3 gap-1 p-1 lg:grid-cols-6">
@@ -191,7 +188,6 @@ const ProyectoDetalle = () => {
                 hint="Ingresos menos costos"
                 icon={DollarSign}
                 tone={balance >= 0 ? "success" : "destructive"}
-                valueClassName={balance >= 0 ? "text-success" : "text-destructive"}
               />
               <KpiCard label="Empleados" value={empleados.length} hint="Asignados al proyecto" icon={Users} tone="primary" />
               <KpiCard label="Items en stock" value={inventario.length} hint="Materiales registrados" icon={Package} tone="warning" />
@@ -202,7 +198,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Movimientos financieros</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Ingresos y costos registrados para este proyecto</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Ingresos y costos registrados para este proyecto</p>
               </CardHeader>
               <CardContent>
                 {finanzas.length === 0 ? (
@@ -245,7 +241,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Inventario del proyecto</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Materiales disponibles en la obra</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Materiales disponibles en la obra</p>
               </CardHeader>
               <CardContent>
                 {inventario.length === 0 ? (
@@ -278,7 +274,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Empleados asignados</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Personal que trabaja actualmente en la obra</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Personal que trabaja actualmente en la obra</p>
               </CardHeader>
               <CardContent>
                 {empleados.length === 0 ? (
@@ -311,7 +307,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Planos del proyecto</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Documentación técnica disponible</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Documentación técnica disponible</p>
               </CardHeader>
               <CardContent>
                 {planos.length === 0 ? (
@@ -326,7 +322,7 @@ const ProyectoDetalle = () => {
                           </span>
                           <div className="min-w-0">
                             <p className="truncate font-medium text-foreground">{plano.nombre}</p>
-                            <p className="text-sm text-muted-foreground">{plano.categoria}</p>
+                            <p className="text-[13px] text-muted-foreground">{plano.categoria}</p>
                           </div>
                         </div>
                         <Badge variant="outline" className="shrink-0">{plano.fecha}</Badge>
@@ -342,7 +338,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Solicitudes de materiales</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Pedidos de material realizados por el equipo de obra</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Pedidos de material realizados por el equipo de obra</p>
               </CardHeader>
               <CardContent>
                 {solicitudesMateriales.length === 0 ? (
@@ -377,7 +373,7 @@ const ProyectoDetalle = () => {
             <Card>
               <CardHeader>
                 <CardTitle>Solicitudes de dinero</CardTitle>
-                <p className="mt-1 text-sm text-muted-foreground">Fondos solicitados para la ejecución de la obra</p>
+                <p className="mt-1 text-[13px] text-muted-foreground">Fondos solicitados para la ejecución de la obra</p>
               </CardHeader>
               <CardContent>
                 {solicitudesDinero.length === 0 ? (

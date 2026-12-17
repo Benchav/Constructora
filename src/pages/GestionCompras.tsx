@@ -365,7 +365,7 @@ const GestionCompras = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva OC
               </Button>
@@ -398,7 +398,7 @@ const GestionCompras = () => {
           <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Listado de órdenes de compra</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">{filteredOC.length} órdenes registradas</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{filteredOC.length} órdenes registradas</p>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
@@ -420,7 +420,7 @@ const GestionCompras = () => {
               <>
               <div className="space-y-3 md:hidden">
                 {filteredOC.map((oc) => (
-                  <div key={oc.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                  <div key={oc.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-foreground">{oc.proveedor}</p>
@@ -428,7 +428,7 @@ const GestionCompras = () => {
                       </div>
                       {renderStatusBadge(oc.estado)}
                     </div>
-                    <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{oc.items}</p>
+                    <p className="mt-3 line-clamp-2 text-[13px] text-muted-foreground">{oc.items}</p>
                     <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">

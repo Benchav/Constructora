@@ -10,24 +10,24 @@ export const LoadingState = ({ label = "Cargando información…", variant = "ca
   <div className={cn("space-y-4", className)} role="status" aria-live="polite">
     <span className="sr-only">{label}</span>
     {variant === "cards" && (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="h-28 animate-pulse rounded-2xl border border-border/60 bg-card" />
+          <div key={i} className="h-24 animate-pulse rounded-xl border border-border bg-card" />
         ))}
       </div>
     )}
     {variant === "table" && (
-      <div className="space-y-2.5 rounded-2xl border border-border/60 bg-card p-5">
-        <div className="h-9 w-full animate-pulse rounded-lg bg-muted" />
+      <div className="space-y-2 rounded-xl border border-border bg-card p-4">
+        <div className="h-7 w-full animate-pulse rounded-md bg-muted" />
         {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-11 w-full animate-pulse rounded-lg bg-muted/70" />
+          <div key={i} className="h-9 w-full animate-pulse rounded-md bg-muted/60" />
         ))}
       </div>
     )}
     {variant === "list" && (
       <div className="space-y-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-20 w-full animate-pulse rounded-2xl border border-border/60 bg-card" />
+          <div key={i} className="h-16 w-full animate-pulse rounded-xl border border-border bg-card" />
         ))}
       </div>
     )}

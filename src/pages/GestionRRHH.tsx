@@ -295,7 +295,7 @@ const GestionRRHH = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Empleado
               </Button>
@@ -321,14 +321,14 @@ const GestionRRHH = () => {
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <KpiCard label="Total empleados" value={empleados.length} hint="Personal registrado" icon={Users} tone="cyan" />
-          <KpiCard label="Nómina total mensual" value={`$${totalNomina.toLocaleString()}`} hint="Suma de salarios" icon={DollarSign} tone="success" valueClassName="text-success" />
+          <KpiCard label="Nómina total mensual" value={`$${totalNomina.toLocaleString()}`} hint="Suma de salarios" icon={DollarSign} tone="success" />
         </div>
 
         <Card>
           <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Lista de empleados</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">{filteredEmpleados.length} empleados</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{filteredEmpleados.length} empleados</p>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
@@ -350,7 +350,7 @@ const GestionRRHH = () => {
               <>
               <div className="space-y-3 md:hidden">
                 {filteredEmpleados.map((empleado) => (
-                  <div key={empleado.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                  <div key={empleado.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                     <div className="flex items-center gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
                         {getInitials(empleado.nombre)}

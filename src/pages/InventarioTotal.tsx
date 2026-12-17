@@ -107,7 +107,6 @@ const InventarioTotal = () => {
             hint="Stock menor a 20"
             icon={AlertTriangle}
             tone="destructive"
-            valueClassName={itemsCriticos > 0 ? "text-destructive" : undefined}
           />
           <KpiCard className="col-span-2 lg:col-span-1" label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="violet" />
         </div>
@@ -116,7 +115,7 @@ const InventarioTotal = () => {
           <CardHeader className="flex flex-col gap-3 space-y-0">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle>Inventario consolidado</CardTitle>
-              <p className="text-sm text-muted-foreground">{filteredInventario.length} de {inventario.length} items</p>
+              <p className="text-[13px] text-muted-foreground">{filteredInventario.length} de {inventario.length} items</p>
             </div>
             <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
@@ -158,7 +157,7 @@ const InventarioTotal = () => {
                   const stock = item.stock ?? 0;
                   const estado = stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal';
                   return (
-                    <div key={item.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div key={item.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-foreground">{item.item ?? "N/A"}</p>

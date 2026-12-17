@@ -282,7 +282,7 @@ const GestionLicitaciones = () => {
           actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="h-11 gap-2">
+              <Button className="h-10 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva Licitación
               </Button>
@@ -306,16 +306,16 @@ const GestionLicitaciones = () => {
         />
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          <KpiCard label="Ganadas" value={ganadas} hint="Licitaciones adjudicadas" icon={Trophy} tone="success" valueClassName="text-success" />
+          <KpiCard label="Ganadas" value={ganadas} hint="Licitaciones adjudicadas" icon={Trophy} tone="success" />
           <KpiCard label="Presentadas" value={presentadas} hint="Propuestas en evaluación" icon={Briefcase} tone="violet" />
-          <KpiCard className="col-span-2 lg:col-span-1" label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" valueClassName="text-warning" />
+          <KpiCard className="col-span-2 lg:col-span-1" label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" />
         </div>
 
         <Card>
           <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Lista de licitaciones</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">{filteredLicitaciones.length} licitaciones registradas</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">{filteredLicitaciones.length} licitaciones registradas</p>
             </div>
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
@@ -337,7 +337,7 @@ const GestionLicitaciones = () => {
               <>
               <div className="space-y-3 md:hidden">
                 {filteredLicitaciones.map((licitacion) => (
-                  <div key={licitacion.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                  <div key={licitacion.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-foreground">{licitacion.nombre}</p>

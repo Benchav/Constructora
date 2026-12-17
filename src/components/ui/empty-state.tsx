@@ -13,16 +13,16 @@ interface EmptyStateProps {
 export const EmptyState = ({ icon: Icon = Inbox, title, description, action, className }: EmptyStateProps) => (
   <div
     className={cn(
-      "flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center",
+      "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 px-6 py-10 text-center",
       className,
     )}
   >
-    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-card text-muted-foreground shadow-sm ring-1 ring-border/70">
-      <Icon className="h-5 w-5" />
+    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-card">
+      <Icon className="h-4 w-4" />
     </span>
     <div>
-      <p className="font-display text-sm font-semibold text-foreground">{title}</p>
-      {description && <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
+      <p className="text-[13px] font-medium text-foreground">{title}</p>
+      {description && <p className="mx-auto mt-1 max-w-sm text-[13px] text-muted-foreground">{description}</p>}
     </div>
     {action}
   </div>
