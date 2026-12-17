@@ -55,4 +55,5 @@
   - 390 px: 16 rutas sin overflow; **0 tablas visibles** (todas convertidas a tarjetas); bottom nav con 4 accesos + "Menú" según rol; diálogo en bottom-sheet (`x=0`, `w=390`, pegado a `bottom=844`).
   - 768 px: dashboard, portafolio y usuarios sin overflow.
 - Nota: el título con emoji que muestra el navegador de pruebas es inyección del harness; el HTML servido (`curl`) contiene el título limpio.
-- Despliegue: merge `--no-ff` a `master`, push y verificación en `https://rikiconstructora.vercel.app` (pendiente de cierre tras `git push`).
+- **Despliegue verificado:** merge `--no-ff` a `master` (`87c9399`), push `86b6414..87c9399`, deployment Production `Ready` en Vercel. `https://rikiconstructora.vercel.app` responde 200 con `index-B0s2oC_g.js`, `Portafolio-*.js` (12.4 KB, contiene "Ver en 3D") y `Dashboard-*.js` (429 KB) solo bajo demanda; `modulepreload` del HTML inicial solo incluye `react`.
+- **QA en producción:** login sin chunks de Dashboard (`false`), dashboard con `Hola, Antonioool`, 3 barras y 2 sectores de dona, móvil 390 con bottom nav y sin overflow; `/portafolio` con **0 iframes** iniciales → modal 1100×685 con **1 iframe** → cierre deja **0 iframes**.
