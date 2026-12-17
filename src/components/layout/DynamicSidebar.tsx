@@ -41,7 +41,7 @@ export const DynamicSidebar = ({ onNavigate }: DynamicSidebarProps) => {
       <nav aria-label="Navegación principal" className="sidebar-scroll flex-1 space-y-5 overflow-y-auto px-3 py-4">
         {groups.map((group) => (
           <div key={group.title}>
-            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">{group.title}</p>
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">{group.title}</p>
             <ul className="space-y-1">
               {group.items.map((item) => (
                 <li key={item.path}>
@@ -80,7 +80,7 @@ export const DynamicSidebar = ({ onNavigate }: DynamicSidebarProps) => {
       </nav>
 
       <div className="border-t border-white/10 px-5 py-4">
-        <div className="flex items-center gap-2 text-[11px] text-white/55">
+        <div className="flex items-center gap-2 text-[11px] text-white/60">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400/70" />
           </span>

@@ -1,5 +1,9 @@
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -14,7 +18,7 @@ import {
 } from "@/components/ui/table";
 import { SolicitudMaterial, SolicitudDinero, Proyecto } from '@/data/models'; // Importar modelos
 import apiClient from '@/lib/api'; // Importar API Client
-import { CheckCircle, XCircle, Clock, Package, DollarSign } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, Package, DollarSign, FileStack } from 'lucide-react';
 import { toast } from 'sonner';
 
 // Definir los tipos de estado explícitamente
@@ -116,55 +120,35 @@ const Solicitudes = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Solicitudes</h1>
-          <p className="text-muted-foreground">Apruebe o rechace solicitudes de materiales y dinero</p>
-        </div>
+        <PageHeader
+          icon={FileStack}
+          eyebrow="Comercial"
+          title="Gestión de Solicitudes"
+          description="Aprueba o rechaza solicitudes de materiales y dinero."
+        />
 
-        {/* KPIs */}
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Package className="h-4 w-4 text-accent" />
-                Solicitudes de Materiales Pendientes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-warning">{materialesPendientes}</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-success" />
-                Solicitudes de Dinero Pendientes
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-warning">{dineroPendiente}</p>
-            </CardContent>
-          </Card>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="primary" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
+          <KpiCard label="Dinero pendiente" value={dineroPendiente} hint="Esperando aprobación" icon={DollarSign} tone="warning" valueClassName={dineroPendiente > 0 ? "text-warning" : undefined} />
         </div>
 
         {loading ? (
-          <p>Cargando solicitudes...</p>
+          <LoadingState variant="table" label="Cargando solicitudes…" />
         ) : (
           <Tabs defaultValue="materiales">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid h-11 w-full grid-cols-2">
               <TabsTrigger value="materiales" className="gap-2">
                 <Package className="h-4 w-4" />
                 Materiales
                 {materialesPendientes > 0 && (
-                  <Badge variant="destructive" className="ml-2">{materialesPendientes}</Badge>
+                  <Badge variant="outline" className="ml-1 border-warning/30 bg-warning/10 text-warning">{materialesPendientes}</Badge>
                 )}
               </TabsTrigger>
               <TabsTrigger value="dinero" className="gap-2">
                 <DollarSign className="h-4 w-4" />
                 Dinero
                 {dineroPendiente > 0 && (
-                  <Badge variant="destructive" className="ml-2">{dineroPendiente}</Badge>
+                  <Badge variant="outline" className="ml-1 border-warning/30 bg-warning/10 text-warning">{dineroPendiente}</Badge>
                 )}
               </TabsTrigger>
             </TabsList>
@@ -172,10 +156,16 @@ const Solicitudes = () => {
             {/* Pestaña de Materiales */}
             <TabsContent value="materiales" className="mt-4">
               <Card>
-                <CardHeader>
-                  <CardTitle>Solicitudes de Materiales</CardTitle>
+                <CardHeader className="flex-row items-center justify-between space-y-0">
+                  <div>
+                    <CardTitle>Solicitudes de materiales</CardTitle>
+                    <p className="mt-1 text-sm text-muted-foreground">{solicitudesMateriales.length} solicitudes registradas</p>
+                  </div>
                 </CardHeader>
                 <CardContent>
+                  {solicitudesMateriales.length === 0 ? (
+                    <EmptyState icon={Package} title="Sin solicitudes de materiales" description="No hay pedidos de material registrados por las obras." />
+                  ) : (
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
@@ -201,18 +191,18 @@ const Solicitudes = () => {
                             <TableCell>{solicitud.solicitante}</TableCell>
                             <TableCell>
                               <Badge
-                                variant={
-                                  solicitud.estado === 'Pendiente' ? 'default' :
-                                  solicitud.estado === 'Aprobada' ? 'secondary' : 'destructive'
-                                }
+                                variant="outline"
                                 className={
-                                  solicitud.estado === 'Pendiente' ? 'bg-warning text-warning-foreground' :
-                                  solicitud.estado === 'Aprobada' ? 'bg-success text-success-foreground' : ''
+                                  solicitud.estado === 'Pendiente'
+                                    ? 'border-warning/30 bg-warning/10 text-warning'
+                                    : solicitud.estado === 'Aprobada'
+                                      ? 'border-success/30 bg-success/10 text-success'
+                                      : 'border-destructive/30 bg-destructive/10 text-destructive'
                                 }
                               >
-                                {solicitud.estado === 'Pendiente' && <Clock className="h-3 w-3 mr-1" />}
-                                {solicitud.estado === 'Aprobada' && <CheckCircle className="h-3 w-3 mr-1" />}
-                                {solicitud.estado === 'Rechazada' && <XCircle className="h-3 w-3 mr-1" />}
+                                {solicitud.estado === 'Pendiente' && <Clock className="h-3 w-3" />}
+                                {solicitud.estado === 'Aprobada' && <CheckCircle className="h-3 w-3" />}
+                                {solicitud.estado === 'Rechazada' && <XCircle className="h-3 w-3" />}
                                 {solicitud.estado}
                               </Badge>
                             </TableCell>
@@ -222,7 +212,7 @@ const Solicitudes = () => {
                                   <Button
                                     size="sm"
                                     variant="outline"
-                                    className="gap-1"
+                                    className="gap-1 text-success hover:border-success/40 hover:bg-success/10 hover:text-success"
                                     onClick={() => handleUpdateMaterial(solicitud.id, 'Aprobada')}
                                   >
                                     <CheckCircle className="h-3 w-3" />
@@ -230,8 +220,8 @@ const Solicitudes = () => {
                                   </Button>
                                   <Button
                                     size="sm"
-                                    variant="destructive"
-                                    className="gap-1"
+                                    variant="outline"
+                                    className="gap-1 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                                     onClick={() => handleUpdateMaterial(solicitud.id, 'Rechazada')}
                                   >
                                     <XCircle className="h-3 w-3" />
@@ -245,6 +235,7 @@ const Solicitudes = () => {
                       </TableBody>
                     </Table>
                   </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -252,10 +243,16 @@ const Solicitudes = () => {
             {/* Pestaña de Dinero */}
             <TabsContent value="dinero" className="mt-4">
               <Card>
-                <CardHeader>
-                  <CardTitle>Solicitudes de Dinero</CardTitle>
+                <CardHeader className="flex-row items-center justify-between space-y-0">
+                  <div>
+                    <CardTitle>Solicitudes de dinero</CardTitle>
+                    <p className="mt-1 text-sm text-muted-foreground">{solicitudesDinero.length} solicitudes registradas</p>
+                  </div>
                 </CardHeader>
                 <CardContent>
+                  {solicitudesDinero.length === 0 ? (
+                    <EmptyState icon={DollarSign} title="Sin solicitudes de dinero" description="No hay solicitudes de fondos registradas por las obras." />
+                  ) : (
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
@@ -283,18 +280,18 @@ const Solicitudes = () => {
                             <TableCell>{solicitud.solicitante}</TableCell>
                             <TableCell>
                               <Badge
-                                variant={
-                                  solicitud.estado === 'Pendiente' ? 'default' :
-                                  solicitud.estado === 'Aprobada' ? 'secondary' : 'destructive'
-                                }
+                                variant="outline"
                                 className={
-                                  solicitud.estado === 'Pendiente' ? 'bg-warning text-warning-foreground' :
-                                  solicitud.estado === 'Aprobada' ? 'bg-success text-success-foreground' : ''
+                                  solicitud.estado === 'Pendiente'
+                                    ? 'border-warning/30 bg-warning/10 text-warning'
+                                    : solicitud.estado === 'Aprobada'
+                                      ? 'border-success/30 bg-success/10 text-success'
+                                      : 'border-destructive/30 bg-destructive/10 text-destructive'
                                 }
                               >
-                                {solicitud.estado === 'Pendiente' && <Clock className="h-3 w-3 mr-1" />}
-                                {solicitud.estado === 'Aprobada' && <CheckCircle className="h-3 w-3 mr-1" />}
-                                {solicitud.estado === 'Rechazada' && <XCircle className="h-3 w-3 mr-1" />}
+                                {solicitud.estado === 'Pendiente' && <Clock className="h-3 w-3" />}
+                                {solicitud.estado === 'Aprobada' && <CheckCircle className="h-3 w-3" />}
+                                {solicitud.estado === 'Rechazada' && <XCircle className="h-3 w-3" />}
                                 {solicitud.estado}
                               </Badge>
                             </TableCell>
@@ -304,7 +301,7 @@ const Solicitudes = () => {
                                   <Button
                                     size="sm"
                                     variant="outline"
-                                    className="gap-1"
+                                    className="gap-1 text-success hover:border-success/40 hover:bg-success/10 hover:text-success"
                                     onClick={() => handleUpdateDinero(solicitud.id, 'Aprobada')}
                                   >
                                     <CheckCircle className="h-3 w-3" />
@@ -312,8 +309,8 @@ const Solicitudes = () => {
                                   </Button>
                                   <Button
                                     size="sm"
-                                    variant="destructive"
-                                    className="gap-1"
+                                    variant="outline"
+                                    className="gap-1 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                                     onClick={() => handleUpdateDinero(solicitud.id, 'Rechazada')}
                                   >
                                     <XCircle className="h-3 w-3" />
@@ -327,6 +324,7 @@ const Solicitudes = () => {
                       </TableBody>
                     </Table>
                   </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

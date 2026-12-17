@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
+import { getInitials } from '@/components/layout/nav-items';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -29,7 +34,7 @@ import {
 } from "@/components/ui/select";
 import { Usuario, Proyecto } from '@/data/models';
 import apiClient from '@/lib/api';
-import { Plus, Pencil, Trash2, Search, Building2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, Building2, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
 
 // Roles
@@ -206,13 +211,14 @@ const handleUpdate = async () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Usuarios</h1>
-            <p className="text-muted-foreground">Administre los usuarios del sistema</p>
-          </div>
+        <PageHeader
+          icon={UserCog}
+          eyebrow="Administración"
+          title="Gestión de Usuarios"
+          description="Administra las cuentas, roles y accesos del sistema."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
-            <DialogTrigger asChild><Button className="gap-2"><Plus className="h-4 w-4" /> Nuevo Usuario</Button></DialogTrigger>
+            <DialogTrigger asChild><Button className="h-11 gap-2"><Plus className="h-4 w-4" /> Nuevo Usuario</Button></DialogTrigger>
             <DialogContent>
               <DialogHeader><DialogTitle>Crear Nuevo Usuario</DialogTitle></DialogHeader>
               <div className="space-y-4">
@@ -243,52 +249,77 @@ const handleUpdate = async () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
         <Card>
-          <CardHeader>
-            <CardTitle>Lista de Usuarios</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Buscar por nombre o usuario..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Lista de usuarios</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredUsuarios.length} cuentas con acceso</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+              <Input placeholder="Buscar por nombre o usuario…" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" aria-label="Buscar usuarios" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Nombre</TableHead>
-                    <TableHead>Usuario</TableHead>
-                    <TableHead>Rol</TableHead>
-                    <TableHead>Proyecto Asignado</TableHead>
-                    <TableHead className="text-right">Acciones</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {loading ? (<TableRow><TableCell colSpan={5} className="text-center">Cargando...</TableCell></TableRow>) 
-                  : filteredUsuarios.map((usuario) => (
-                    <TableRow key={usuario.id}>
-                      <TableCell className="font-medium">{usuario.nombre}</TableCell>
-                      <TableCell>{usuario.username}</TableCell>
-                      <TableCell>{usuario.rol}</TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          {usuario.proyecto && <Building2 className="h-4 w-4 text-muted-foreground" />}
-                          {getProjectName(usuario.proyecto)}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="outline" size="icon" onClick={() => handleEdit(usuario)}><Pencil className="h-4 w-4" /></Button>
-                          <Button variant="destructive" size="icon" onClick={() => handleDelete(usuario.id)}><Trash2 className="h-4 w-4" /></Button>
-                        </div>
-                      </TableCell>
+            {loading ? (
+              <LoadingState variant="table" label="Cargando usuarios…" />
+            ) : filteredUsuarios.length === 0 ? (
+              <EmptyState icon={UserCog} title="Sin usuarios" description={searchTerm ? "No hay usuarios que coincidan con tu búsqueda." : "Crea la primera cuenta para que tu equipo pueda acceder al sistema."} />
+            ) : (
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Nombre</TableHead>
+                      <TableHead>Usuario</TableHead>
+                      <TableHead>Rol</TableHead>
+                      <TableHead>Proyecto asignado</TableHead>
+                      <TableHead className="text-right">Acciones</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredUsuarios.map((usuario) => (
+                      <TableRow key={usuario.id}>
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
+                              {getInitials(usuario.nombre)}
+                            </span>
+                            <span className="font-medium">{usuario.nombre}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-foreground/70">{usuario.username}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline" className="border-primary/25 bg-primary/[0.07] text-primary">{usuario.rol}</Badge>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-2 text-muted-foreground">
+                            {usuario.proyecto && <Building2 className="h-4 w-4 shrink-0" />}
+                            <span>{usuario.proyecto ? getProjectName(usuario.proyecto) : <span className="italic text-muted-foreground/70">Sin asignar</span>}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <div className="flex justify-end gap-2">
+                            <Button variant="outline" size="icon" onClick={() => handleEdit(usuario)} title="Editar usuario" aria-label="Editar usuario"><Pencil className="h-4 w-4" /></Button>
+                            <Button
+                              variant="outline"
+                              size="icon"
+                              className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                              onClick={() => handleDelete(usuario.id)}
+                              title="Eliminar usuario"
+                              aria-label="Eliminar usuario"
+                            ><Trash2 className="h-4 w-4" /></Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
           </CardContent>
         </Card>
 
