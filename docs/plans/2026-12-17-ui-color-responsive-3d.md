@@ -29,12 +29,12 @@
 
 ## Etapas
 
-- [ ] **E1. Sistema de color + shell + primitivos** — `index.css` (tokens violet/cyan/rose, aurora, gradientes, sidebar con glows), `tailwind.config.ts`, `PageHeader` (accent), `KpiCard` (tonos+halo+barra), `Button`, `Progress`, `Dialog` bottom-sheet móvil, `Navbar`, `MobileBottomNav`, `DashboardLayout`, `AuthShell`.
+- [x] **E1. Sistema de color + shell + primitivos** — `index.css` (tokens violet/cyan/rose, aurora, gradientes, sidebar con glows), `tailwind.config.ts`, `PageHeader` (accent), `KpiCard` (tonos+halo+barra), `Button`, `Progress`, `Dialog` bottom-sheet móvil, `Navbar`, `MobileBottomNav`, `DashboardLayout`, `AuthShell`.
   - Aceptación: build/tsc verdes; navegación móvil con bottom nav + drawer; sin overflow 390.
-- [ ] **E2. Color y diseño por pantalla** — `Dashboard` (hero degradado, KPIs multicolor, gráficos con paleta ampliada y área degradada), `Login`/`Register` (acentos de color), `Portafolio`, `Proyectos`, `ProyectoDetalle`, `MiProyecto` y acentos en los 10 módulos restantes.
-- [ ] **E3. Responsive móvil** — tarjetas móviles en Finanzas, Compras, InventarioTotal, Inventario, Calidad, Seguridad, Licitaciones, RRHH, Usuarios y Solicitudes (materiales/dinero); KPIs en 2 columnas; acciones de header full-width; ajustes de espaciado y targets 44 px.
+- [x] **E2. Color y diseño por pantalla** — `Dashboard` (hero degradado, KPIs multicolor, gráficos con paleta ampliada y área degradada), `Login`/`Register` (acentos de color), `Portafolio`, `Proyectos`, `ProyectoDetalle`, `MiProyecto` y acentos en los 10 módulos restantes.
+- [x] **E3. Responsive móvil** — tarjetas móviles en Finanzas, Compras, InventarioTotal, Inventario, Calidad, Seguridad, Licitaciones, RRHH, Usuarios y Solicitudes (materiales/dinero); KPIs en 2 columnas; acciones de header full-width; ajustes de espaciado y targets 44 px.
   - Aceptación: a 390 px ninguna tabla obliga a scroll horizontal; todas las acciones alcanzables con targets ≥ 44 px.
-- [ ] **E4. Rendimiento 3D y bundle** — `Portafolio` con modal bajo demanda, posters ligeros, fallback Sketchfab, preconnect dinámico; `App.tsx` con lazy routes + `Suspense`; `vite.config.ts` con `manualChunks`; `vercel.json` CSP.
+- [x] **E4. Rendimiento 3D y bundle** — `Portafolio` con modal bajo demanda, posters ligeros, fallback Sketchfab, preconnect dinámico; `App.tsx` con lazy routes + `Suspense`; `vite.config.ts` con `manualChunks`; `vercel.json` CSP.
   - Aceptación: `/portafolio` monta **0 iframes** y **0 solicitudes a Sketchfab** en carga inicial; al pulsar "Ver recorrido 3D" se monta exactamente 1 iframe y se desmonta al cerrar; bundle inicial reducido y chunk de Recharts separado.
 - [ ] **E5. QA, despliegue y evidencia** — `tsc`, build, QA 1440/768/390, medición de bundle y de iframes antes/después, capturas, merge a `master`, push y verificación de producción.
 

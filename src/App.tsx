@@ -1,4 +1,5 @@
 // src/App.tsx
+import { lazy, Suspense } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -7,27 +8,36 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 
-// Páginas
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import Proyectos from './pages/Proyectos';
-import ProyectoDetalle from './pages/ProyectoDetalle';
-import GestionUsuarios from './pages/GestionUsuarios';
-import GestionInventario from './pages/GestionInventario';
-import GestionFinanzas from './pages/GestionFinanzas';
-import GestionRRHH from './pages/GestionRRHH';
-import GestionLicitaciones from './pages/GestionLicitaciones';
-import GestionPlanos from './pages/GestionPlanos';
-import GestionReportes from './pages/GestionReportes';
-import MiProyecto from './pages/MiProyecto';
-import InventarioTotal from './pages/InventarioTotal';
-import Solicitudes from './pages/Solicitudes';
-import GestionCompras from './pages/GestionCompras';
-import GestionCalidad from './pages/GestionCalidad';
-import GestionSeguridad from './pages/GestionSeguridad';
-import NotFound from './pages/NotFound';
-import Portafolio from './pages/Portafolio';
+// Páginas (carga diferida por ruta para reducir el bundle inicial)
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Proyectos = lazy(() => import('./pages/Proyectos'));
+const ProyectoDetalle = lazy(() => import('./pages/ProyectoDetalle'));
+const GestionUsuarios = lazy(() => import('./pages/GestionUsuarios'));
+const GestionInventario = lazy(() => import('./pages/GestionInventario'));
+const GestionFinanzas = lazy(() => import('./pages/GestionFinanzas'));
+const GestionRRHH = lazy(() => import('./pages/GestionRRHH'));
+const GestionLicitaciones = lazy(() => import('./pages/GestionLicitaciones'));
+const GestionPlanos = lazy(() => import('./pages/GestionPlanos'));
+const GestionReportes = lazy(() => import('./pages/GestionReportes'));
+const MiProyecto = lazy(() => import('./pages/MiProyecto'));
+const InventarioTotal = lazy(() => import('./pages/InventarioTotal'));
+const Solicitudes = lazy(() => import('./pages/Solicitudes'));
+const GestionCompras = lazy(() => import('./pages/GestionCompras'));
+const GestionCalidad = lazy(() => import('./pages/GestionCalidad'));
+const GestionSeguridad = lazy(() => import('./pages/GestionSeguridad'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const Portafolio = lazy(() => import('./pages/Portafolio'));
+
+const RouteFallback = () => (
+  <div className="flex min-h-screen items-center justify-center bg-background">
+    <div className="flex flex-col items-center gap-4" role="status" aria-live="polite">
+      <span className="h-9 w-9 animate-spin rounded-full border-2 border-muted border-t-primary" aria-hidden="true" />
+      <p className="text-sm text-muted-foreground">Cargando…</p>
+    </div>
+  </div>
+);
 
 const queryClient = new QueryClient();
 
@@ -77,6 +87,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
             {/* RUTAS PÚBLICAS */}
             <Route path="/" element={<Login />} />
@@ -155,6 +166,7 @@ const App = () => (
             {/* RUTA POR DEFECTO */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>
