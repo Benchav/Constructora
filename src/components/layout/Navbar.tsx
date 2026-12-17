@@ -1,16 +1,12 @@
-import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
-import { ChevronRight, LogOut, Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { DynamicSidebar } from "./DynamicSidebar";
+import { ChevronRight, LogOut } from "lucide-react";
 import { formatRole, getInitials, getPageTitle } from "./nav-items";
 
 export const Navbar = () => {
   const { user, logout } = useAuth();
   const location = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   const pageTitle = getPageTitle(location.pathname);
   const roleLabel = formatRole(user?.rol);
@@ -19,17 +15,6 @@ export const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-white/85 backdrop-blur-md">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-11 w-11 lg:hidden" aria-label="Abrir navegación">
-              <Menu className="h-5 w-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-[280px] border-0 bg-sidebar-panel p-0 text-white">
-            <DynamicSidebar onNavigate={() => setMobileOpen(false)} />
-          </SheetContent>
-        </Sheet>
-
         <div className="min-w-0 flex-1">
           <nav aria-label="Migas de pan" className="flex items-center gap-2 text-sm">
             <span className="hidden text-muted-foreground sm:inline">ConstructERP</span>
@@ -39,8 +24,15 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden items-center gap-3 rounded-xl bg-muted/50 py-1.5 pl-1.5 pr-3 md:flex">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white shadow-md shadow-blue-500/25 md:hidden"
+            aria-hidden="true"
+          >
+            {getInitials(displayName)}
+          </span>
+
+          <div className="hidden items-center gap-3 rounded-xl border border-border/70 bg-muted/40 py-1.5 pl-1.5 pr-3 md:flex">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white shadow-sm">
               {getInitials(displayName)}
             </span>
             <div className="leading-tight">
@@ -49,12 +41,21 @@ export const Navbar = () => {
             </div>
           </div>
 
-          <Button variant="ghost" onClick={logout} className="h-11 min-w-11 gap-2 px-3 text-muted-foreground hover:bg-muted hover:text-foreground sm:px-4" aria-label="Cerrar sesión">
+          <Button
+            variant="ghost"
+            onClick={logout}
+            className="h-11 min-w-11 gap-2 px-3 text-muted-foreground hover:bg-muted hover:text-foreground sm:px-4"
+            aria-label="Cerrar sesión"
+          >
             <LogOut className="h-4 w-4" />
             <span className="hidden sm:inline">Cerrar sesión</span>
           </Button>
         </div>
       </div>
+      <div
+        className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-cyan-400 to-amber-400 opacity-80"
+        aria-hidden="true"
+      />
     </header>
   );
 };
