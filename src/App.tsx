@@ -9,6 +9,7 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 
 // Páginas
 import Login from './pages/Login';
+import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Proyectos from './pages/Proyectos';
 import ProyectoDetalle from './pages/ProyectoDetalle';
@@ -77,8 +78,9 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            {/* RUTA PÚBLICA */}
+            {/* RUTAS PÚBLICAS */}
             <Route path="/" element={<Login />} />
+            <Route path="/registro" element={<Register />} />
 
             {/* RUTAS PROTEGIDAS */}
             <Route

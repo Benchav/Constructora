@@ -15,7 +15,6 @@ export const BrandMark = ({ className, iconClassName }: BrandMarkProps) => (
     aria-hidden="true"
   >
     <Building2 className={cn("h-5 w-5", iconClassName)} />
-    <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full bg-brand-accent/90 blur-[6px]" />
   </span>
 );
 
@@ -24,7 +23,7 @@ export const BrandWordmark = ({ className, inverted = false }: { className?: str
     <p className={cn("font-display text-[15px] font-extrabold tracking-tight", inverted ? "text-white" : "text-foreground")}>
       Construct<span className={inverted ? "text-brand-accent" : "text-primary"}>ERP</span>
     </p>
-    <p className={cn("text-[10px] font-semibold uppercase tracking-[0.18em]", inverted ? "text-white/45" : "text-muted-foreground")}>
+    <p className={cn("text-[10px] font-semibold uppercase tracking-[0.18em]", inverted ? "text-white/55" : "text-muted-foreground")}>
       Gestión de obra
     </p>
   </div>
