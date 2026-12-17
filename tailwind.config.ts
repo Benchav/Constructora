@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["'Plus Jakarta Sans'", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["'Inter Tight'", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -50,6 +50,10 @@ export default {
         warning: {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
+        },
+        cobalt: {
+          DEFAULT: "hsl(var(--cobalt))",
+          foreground: "hsl(var(--cobalt-foreground))",
         },
         violet: {
           DEFAULT: "hsl(var(--violet))",
@@ -102,9 +106,9 @@ export default {
         "3xl": "calc(var(--radius) + 12px)",
       },
       boxShadow: {
-        card: "0 1px 2px 0 hsl(222 47% 11% / 0.04), 0 10px 28px -16px hsl(222 47% 11% / 0.16)",
-        "card-hover": "0 2px 4px 0 hsl(222 47% 11% / 0.05), 0 18px 40px -18px hsl(222 47% 11% / 0.28)",
-        glow: "0 0 0 1px hsl(var(--brand-accent) / 0.35), 0 18px 50px -18px hsl(var(--brand-accent) / 0.45)",
+        card: "0 1px 2px 0 hsl(224 24% 10% / 0.04)",
+        "card-hover": "0 4px 14px -6px hsl(224 24% 10% / 0.12), 0 1px 2px 0 hsl(224 24% 10% / 0.04)",
+        pop: "0 16px 40px -12px hsl(224 24% 10% / 0.20), 0 2px 6px -2px hsl(224 24% 10% / 0.08)",
       },
       keyframes: {
         "accordion-down": {

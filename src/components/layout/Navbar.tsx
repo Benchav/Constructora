@@ -1,8 +1,16 @@
 import { useLocation } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { ChevronRight, ChevronsUpDown, LogOut, Search } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
-import { ChevronRight, LogOut } from "lucide-react";
 import { formatRole, getInitials, getPageTitle } from "./nav-items";
+import { openCommandPalette } from "./CommandPalette";
 
 export const Navbar = () => {
   const { user, logout } = useAuth();
@@ -13,49 +21,73 @@ export const Navbar = () => {
   const displayName = user?.nombre || user?.username || "";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-white/85 backdrop-blur-md">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
         <div className="min-w-0 flex-1">
-          <nav aria-label="Migas de pan" className="flex items-center gap-2 text-sm">
-            <span className="hidden text-muted-foreground sm:inline">ConstructERP</span>
-            <ChevronRight className="hidden h-3.5 w-3.5 text-muted-foreground/50 sm:inline" />
-            <span className="truncate font-display font-semibold text-foreground">{pageTitle}</span>
+          <nav aria-label="Migas de pan" className="flex items-center gap-1.5 text-[13px]">
+            <span className="hidden text-muted-foreground/70 sm:inline">Constructora Riki</span>
+            <ChevronRight className="hidden h-3.5 w-3.5 text-muted-foreground/40 sm:inline" />
+            <span className="truncate font-medium text-foreground">{pageTitle}</span>
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white shadow-md shadow-blue-500/25 md:hidden"
-            aria-hidden="true"
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="hidden h-9 w-64 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[13px] text-muted-foreground shadow-[0_1px_2px_0_hsl(224_24%_10%/0.03)] transition-colors hover:border-foreground/20 hover:text-foreground md:flex"
+            aria-label="Buscar o ir a…"
           >
-            {getInitials(displayName)}
-          </span>
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="flex-1 truncate text-left">Buscar o ir a…</span>
+            <kbd className="kbd">⌘K</kbd>
+          </button>
 
-          <div className="hidden items-center gap-3 rounded-xl border border-border/70 bg-muted/40 py-1.5 pl-1.5 pr-3 md:flex">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-xs font-bold text-white shadow-sm">
-              {getInitials(displayName)}
-            </span>
-            <div className="leading-tight">
-              <p className="max-w-[160px] truncate text-sm font-semibold text-foreground">{displayName}</p>
-              <p className="text-[11px] font-medium text-muted-foreground">{roleLabel}</p>
-            </div>
-          </div>
-
-          <Button
-            variant="ghost"
-            onClick={logout}
-            className="h-11 min-w-11 gap-2 px-3 text-muted-foreground hover:bg-muted hover:text-foreground sm:px-4"
-            aria-label="Cerrar sesión"
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+            aria-label="Buscar"
           >
-            <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline">Cerrar sesión</span>
-          </Button>
+            <Search className="h-[18px] w-[18px]" />
+          </button>
+
+          <span className="mx-0.5 hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex h-11 items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-muted sm:h-9 sm:px-2"
+                aria-label="Menú de usuario"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-foreground text-[10px] font-semibold text-background">
+                  {getInitials(displayName)}
+                </span>
+                <span className="hidden min-w-0 leading-tight lg:block">
+                  <span className="block max-w-[140px] truncate text-[13px] font-medium text-foreground">{displayName}</span>
+                  <span className="block text-[11px] leading-tight text-muted-foreground">{roleLabel}</span>
+                </span>
+                <ChevronsUpDown className="hidden h-3.5 w-3.5 text-muted-foreground/60 lg:block" aria-hidden="true" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-60 rounded-xl p-1.5 shadow-pop">
+              <DropdownMenuLabel className="px-2 py-1.5 font-normal">
+                <p className="truncate text-[13px] font-medium text-foreground">{displayName}</p>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {user?.username ? `@${user.username} · ` : ""}
+                  {roleLabel}
+                </p>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator className="my-1" />
+              <DropdownMenuItem onClick={logout} className="cursor-pointer gap-2 rounded-lg px-2 py-2 text-[13px] focus:bg-muted">
+                <LogOut className="h-4 w-4 text-muted-foreground" />
+                Cerrar sesión
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
-      <div
-        className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-cyan-400 to-amber-400 opacity-80"
-        aria-hidden="true"
-      />
     </header>
   );
 };

@@ -9,7 +9,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AuthShell } from "@/components/layout/AuthShell";
 import { BrandMark, BrandWordmark } from "@/components/layout/BrandMark";
 import { normalizeRole } from "@/components/layout/nav-items";
-import { AlertCircle, ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, User } from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, User } from "lucide-react";
 
 const DEMO_USER = "ceo";
 const DEMO_PASSWORD = "123";
@@ -75,30 +75,30 @@ const Login = () => {
 
   return (
     <AuthShell>
-      <div className="mb-8 flex items-center gap-3 lg:hidden">
+      <div className="mb-9 flex items-center gap-3 lg:hidden">
         <BrandMark />
         <BrandWordmark />
       </div>
 
       <div className="mb-7">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/80">Acceso al sistema</p>
-        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Bienvenido de <span className="text-gradient-brand">nuevo</span></h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">Acceso</p>
+        <h1 className="font-display text-[26px] font-semibold tracking-[-0.02em] text-foreground">Inicia sesión</h1>
+        <p className="mt-1.5 text-[13px] text-muted-foreground">
           Ingresa con tus credenciales para continuar gestionando tus proyectos.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div className="space-y-2">
           <Label htmlFor="username">Usuario</Label>
           <div className="relative">
-            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
             <Input
               id="username"
               type="text"
               placeholder="tu.usuario"
               autoComplete="username"
-              className="h-12 pl-10"
+              className="h-10 pl-9"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               disabled={loading}
@@ -110,13 +110,13 @@ const Login = () => {
         <div className="space-y-2">
           <Label htmlFor="password">Contraseña</Label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
             <Input
               id="password"
               type={showPassword ? "text" : "password"}
               placeholder="Ingresa tu contraseña"
               autoComplete="current-password"
-              className="h-12 pl-10 pr-12"
+              className="h-10 pl-9 pr-11"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
@@ -125,7 +125,7 @@ const Login = () => {
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="absolute right-0.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -133,14 +133,18 @@ const Login = () => {
           </div>
         </div>
 
+        <div className="flex justify-end">
+          <span className="text-[11.5px] text-muted-foreground">¿Olvidaste tu contraseña? Contacta al administrador.</span>
+        </div>
+
         {error && (
-          <Alert variant="destructive" className="border-destructive/30 bg-destructive/[0.06]">
+          <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
 
-        <Button type="submit" className="h-12 w-full text-sm" size="lg" disabled={loading}>
+        <Button type="submit" className="h-10 w-full" disabled={loading}>
           {loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -148,41 +152,40 @@ const Login = () => {
             </>
           ) : (
             <>
-              Ingresar
+              Entrar
               <ArrowRight className="h-4 w-4" />
             </>
           )}
         </Button>
       </form>
 
-      <div className="mt-6 rounded-2xl border border-dashed border-primary/25 bg-primary/[0.04] p-4">
-        <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <KeyRound className="h-4 w-4" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-foreground">Acceso de demostración</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Usuario <code className="rounded bg-card px-1.5 py-0.5 font-mono text-[11px] font-semibold text-foreground ring-1 ring-border">ceo</code>{" "}
-              · Contraseña <code className="rounded bg-card px-1.5 py-0.5 font-mono text-[11px] font-semibold text-foreground ring-1 ring-border">123</code>
-            </p>
-            <button
-              type="button"
-              onClick={fillDemoCredentials}
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary underline-offset-4 transition-colors hover:text-primary/80 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              Usar credenciales demo
-            </button>
-          </div>
+      <div className="mt-6 rounded-lg border border-border bg-muted/40 p-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">Acceso de demostración</p>
+          <button
+            type="button"
+            onClick={fillDemoCredentials}
+            className="text-[12px] font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            Rellenar
+          </button>
         </div>
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+          <span>
+            Usuario <code className="ml-1 rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground">ceo</code>
+          </span>
+          <span>
+            Contraseña <code className="ml-1 rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[11px] text-foreground">123</code>
+          </span>
+        </p>
       </div>
 
-      <div className="mt-7 flex flex-col items-center gap-2 text-sm">
-        <span className="text-muted-foreground">¿No tienes una cuenta?</span>
-        <Button asChild variant="outline" className="h-11 w-full">
-          <Link to="/registro">Solicitar acceso</Link>
-        </Button>
-      </div>
+      <p className="mt-6 text-center text-[13px] text-muted-foreground">
+        ¿No tienes cuenta?{" "}
+        <Link to="/registro" className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
+          Solicitar acceso
+        </Link>
+      </p>
     </AuthShell>
   );
 };

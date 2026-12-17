@@ -9,21 +9,21 @@ interface BrandMarkProps {
 export const BrandMark = ({ className, iconClassName }: BrandMarkProps) => (
   <span
     className={cn(
-      "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary via-primary to-[hsl(219_76%_22%)] text-primary-foreground shadow-sm ring-1 ring-white/20",
+      "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0e1015] shadow-sm",
       className,
     )}
     aria-hidden="true"
   >
-    <Building2 className={cn("h-5 w-5", iconClassName)} />
+    <Building2 className={cn("h-4 w-4", iconClassName)} />
   </span>
 );
 
 export const BrandWordmark = ({ className, inverted = false }: { className?: string; inverted?: boolean }) => (
   <div className={cn("leading-tight", className)}>
-    <p className={cn("font-display text-[15px] font-extrabold tracking-tight", inverted ? "text-white" : "text-foreground")}>
-      Construct<span className={inverted ? "text-brand-accent" : "text-primary"}>ERP</span>
+    <p className={cn("font-display text-[14px] font-semibold tracking-[-0.01em]", inverted ? "text-white" : "text-foreground")}>
+      Construct<span className={inverted ? "text-white/50" : "text-muted-foreground"}>ERP</span>
     </p>
-    <p className={cn("text-[10px] font-semibold uppercase tracking-[0.18em]", inverted ? "text-white/55" : "text-muted-foreground")}>
+    <p className={cn("text-[10px] font-medium uppercase tracking-[0.12em]", inverted ? "text-white/55" : "text-muted-foreground")}>
       Gestión de obra
     </p>
   </div>

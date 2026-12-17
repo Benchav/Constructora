@@ -112,7 +112,7 @@ const MiProyecto = () => {
       <DashboardLayout>
         <div className="space-y-6">
           {backHeader}
-          <div className="h-44 animate-pulse rounded-2xl border border-border/60 bg-card" />
+          <div className="h-44 animate-pulse rounded-xl border border-border bg-card" />
           <LoadingState variant="cards" label="Cargando datos de Mi Proyecto…" />
         </div>
       </DashboardLayout>
@@ -155,38 +155,39 @@ const MiProyecto = () => {
       <div className="space-y-6">
         {backHeader}
 
-        <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card">
-          <div className="relative bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(194_88%_32%)] px-6 py-6">
-            <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-brand-accent/30 blur-3xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-cyan-300/25 blur-3xl" aria-hidden="true" />
-            <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-            <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-              <div className="min-w-0">
-                <Badge variant="outline" className="mb-2 border-white/25 bg-white/10 text-white backdrop-blur">
-                  {proyecto.estado || "Sin estado"}
-                </Badge>
-                <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  {proyecto.nombre || "Proyecto sin nombre"}
-                </h1>
-                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-white/70">
-                  <MapPin className="h-4 w-4" />
-                  {proyecto.ubicacion || "Ubicación no especificada"}
-                </p>
+        <Card className="overflow-hidden">
+          <div className="flex flex-col gap-5 p-5 sm:p-6 md:flex-row md:items-start md:justify-between">
+            <div className="min-w-0">
+              <Badge variant="outline" className="border-cobalt/25 bg-cobalt/10 text-cobalt">
+                {proyecto.estado || "Sin estado"}
+              </Badge>
+              <h1 className="mt-3 font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground sm:text-[28px]">
+                {proyecto.nombre || "Proyecto sin nombre"}
+              </h1>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                <MapPin className="h-4 w-4" />
+                {proyecto.ubicacion || "Ubicación no especificada"}
+              </p>
+            </div>
+            <div className="grid shrink-0 grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
+              <div className="bg-card px-5 py-3.5">
+                <p className="text-[10px] font-medium uppercase tracking-[0.07em] text-muted-foreground">Avance</p>
+                <p className="tabular mt-1.5 font-display text-[22px] font-semibold leading-none text-foreground">{proyecto.avance ?? 0}%</p>
               </div>
-              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-center backdrop-blur">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">Avance</p>
-                <p className="tabular font-display text-2xl font-bold text-brand-accent">{proyecto.avance ?? 0}%</p>
+              <div className="bg-card px-5 py-3.5">
+                <p className="text-[10px] font-medium uppercase tracking-[0.07em] text-muted-foreground">Estado</p>
+                <p className="mt-1.5 truncate font-display text-[15px] font-semibold leading-tight text-foreground">{proyecto.estado || "—"}</p>
               </div>
             </div>
           </div>
-          <div className="px-6 py-4">
-            <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-muted-foreground">
-              <span>Progreso de obra</span>
-              <span className="tabular font-semibold text-foreground">{proyecto.avance ?? 0}%</span>
+          <div className="border-t border-border/70 px-5 py-4 sm:px-6">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">Progreso de obra</span>
+              <span className="tabular font-medium text-foreground">{proyecto.avance ?? 0}%</span>
             </div>
-            <Progress value={proyecto.avance ?? 0} className="h-2.5" />
+            <Progress value={proyecto.avance ?? 0} />
           </div>
-        </div>
+        </Card>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard label="Personal asignado" value={empleados.length} hint="Empleados activos" icon={Users} tone="primary" />
@@ -197,55 +198,55 @@ const MiProyecto = () => {
         <Card>
           <CardHeader>
             <CardTitle>Accesos rápidos</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">Las tareas más frecuentes de tu jornada en obra</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">Las tareas más frecuentes de tu jornada en obra</p>
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
               <Button
                 variant="outline"
-                className="group h-auto flex-col items-start gap-1.5 rounded-2xl p-5 text-left hover:border-primary/40 hover:bg-primary/[0.04]"
+                className="group h-auto flex-col items-start gap-1.5 rounded-xl p-4 text-left hover:border-foreground/20 hover:bg-muted/40"
                 onClick={() => navigate('/inventario')}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-warning/10 text-warning">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
                   <Package className="h-5 w-5" />
                 </span>
-                <span className="mt-1 font-display text-sm font-semibold">Inventario</span>
+                <span className="mt-1 font-display text-[13px] font-semibold">Inventario</span>
                 <span className="text-xs font-normal text-muted-foreground">Gestionar materiales</span>
               </Button>
 
               <Button
                 variant="outline"
-                className="group h-auto flex-col items-start gap-1.5 rounded-2xl p-5 text-left hover:border-primary/40 hover:bg-primary/[0.04]"
+                className="group h-auto flex-col items-start gap-1.5 rounded-xl p-4 text-left hover:border-foreground/20 hover:bg-muted/40"
                 onClick={() => navigate('/planos')}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
                   <FileText className="h-5 w-5" />
                 </span>
-                <span className="mt-1 font-display text-sm font-semibold">Planos</span>
+                <span className="mt-1 font-display text-[13px] font-semibold">Planos</span>
                 <span className="text-xs font-normal text-muted-foreground">Ver documentación</span>
               </Button>
 
               <Button
                 variant="outline"
-                className="group h-auto flex-col items-start gap-1.5 rounded-2xl p-5 text-left hover:border-primary/40 hover:bg-primary/[0.04]"
+                className="group h-auto flex-col items-start gap-1.5 rounded-xl p-4 text-left hover:border-foreground/20 hover:bg-muted/40"
                 onClick={() => navigate('/reportes')}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/10 text-success">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
                   <TrendingUp className="h-5 w-5" />
                 </span>
-                <span className="mt-1 font-display text-sm font-semibold">Reportes</span>
+                <span className="mt-1 font-display text-[13px] font-semibold">Reportes</span>
                 <span className="text-xs font-normal text-muted-foreground">Registrar avances</span>
               </Button>
 
               <Button
                 variant="outline"
-                className="group h-auto flex-col items-start gap-1.5 rounded-2xl p-5 text-left hover:border-primary/40 hover:bg-primary/[0.04]"
+                className="group h-auto flex-col items-start gap-1.5 rounded-xl p-4 text-left hover:border-foreground/20 hover:bg-muted/40"
                 onClick={() => navigate('/solicitudes')}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-chart-4/10 text-chart-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground">
                   <DollarSign className="h-5 w-5" />
                 </span>
-                <span className="mt-1 font-display text-sm font-semibold">Solicitudes</span>
+                <span className="mt-1 font-display text-[13px] font-semibold">Solicitudes</span>
                 <span className="text-xs font-normal text-muted-foreground">Pedir material o dinero</span>
               </Button>
             </div>

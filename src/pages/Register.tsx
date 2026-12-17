@@ -117,17 +117,17 @@ const Register = () => {
   if (saved) {
     return (
       <AuthShell>
-        <div className="mb-8 flex items-center gap-3 lg:hidden">
+        <div className="mb-9 flex items-center gap-3 lg:hidden">
           <BrandMark />
           <BrandWordmark />
         </div>
 
-        <div className="animate-scale-in rounded-2xl border border-border/70 bg-card p-7 shadow-card">
-          <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-success/10 text-success">
+        <div className="animate-scale-in rounded-xl border border-border bg-card p-6 shadow-card">
+          <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-success/25 bg-success/[0.08] text-success">
             <CheckCircle2 className="h-6 w-6" />
           </span>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-success">Solicitud registrada</p>
-          <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-foreground">¡Listo, {form.nombre.split(" ")[0]}!</h1>
+          <p className="text-[11px] font-medium uppercase tracking-[0.09em] text-success">Solicitud registrada</p>
+          <h1 className="mt-1.5 font-display text-[24px] font-semibold tracking-[-0.02em] text-foreground">¡Listo, {form.nombre.split(" ")[0]}!</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Guardamos tu solicitud en este dispositivo. En un entorno real, un administrador la revisa y crea la cuenta
             desde <span className="font-medium text-foreground">Gestión de Usuarios</span>.
@@ -149,14 +149,14 @@ const Register = () => {
           </dl>
 
           <Alert className="mt-5 border-primary/20 bg-primary/[0.05]">
-            <Info className="h-4 w-4 text-primary" />
+            <Info className="h-4 w-4" />
             <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
               Modo demo: esta solicitud no se envía a un servidor ni crea una cuenta. Para explorar el sistema usa el
               acceso de demostración (<span className="font-medium text-foreground">ceo / 123</span>).
             </AlertDescription>
           </Alert>
 
-          <Button asChild className="mt-6 h-11 w-full">
+          <Button asChild className="mt-6 h-10 w-full">
             <Link to="/">
               <ArrowLeft className="h-4 w-4" />
               Volver al inicio de sesión
@@ -175,18 +175,18 @@ const Register = () => {
       </div>
 
       <div className="mb-6">
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/80">Registro de usuario</p>
-        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Solicitar <span className="text-gradient-brand">acceso</span></h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.09em] text-muted-foreground">Registro</p>
+        <h1 className="font-display text-[26px] font-semibold tracking-[-0.02em] text-foreground">Solicitar acceso</h1>
+        <p className="mt-1.5 text-[13px] text-muted-foreground">
           Completa tus datos y un administrador habilitará tu cuenta con el rol correspondiente.
         </p>
       </div>
 
-      <Alert className="mb-5 border-primary/20 bg-primary/[0.05]">
+      <Alert className="mb-5">
         <Info className="h-4 w-4 text-primary" />
         <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
           Modo demo: la solicitud se guarda solo en este navegador. ¿Solo quieres ver el sistema?{" "}
-          <Link to="/" className="font-semibold text-primary underline-offset-2 hover:underline">
+          <Link to="/" className="font-medium text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground">
             Entra con ceo / 123
           </Link>
           .
@@ -197,11 +197,11 @@ const Register = () => {
         <div className="space-y-2">
           <Label htmlFor="nombre">Nombre completo</Label>
           <div className="relative">
-            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+            <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
             <Input
               id="nombre"
               placeholder="Ej. Ana Martínez"
-              className="h-11 pl-10"
+              className="h-10 pl-10"
               value={form.nombre}
               onChange={(e) => update("nombre", e.target.value)}
               disabled={submitting}
@@ -216,11 +216,11 @@ const Register = () => {
           <div className="space-y-2">
             <Label htmlFor="reg-username">Usuario</Label>
             <div className="relative">
-              <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+              <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
                 id="reg-username"
                 placeholder="ana.martinez"
-                className="h-11 pl-10"
+                className="h-10 pl-10"
                 value={form.username}
                 onChange={(e) => update("username", e.target.value)}
                 disabled={submitting}
@@ -234,12 +234,12 @@ const Register = () => {
           <div className="space-y-2">
             <Label htmlFor="reg-email">Correo</Label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
                 id="reg-email"
                 type="email"
                 placeholder="ana@empresa.com"
-                className="h-11 pl-10"
+                className="h-10 pl-10"
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
                 disabled={submitting}
@@ -254,7 +254,7 @@ const Register = () => {
         <div className="space-y-2">
           <Label htmlFor="reg-rol">Rol solicitado</Label>
           <Select value={form.rol} onValueChange={(value) => update("rol", value)} disabled={submitting}>
-            <SelectTrigger id="reg-rol" className="h-11" aria-invalid={!!errors.rol}>
+            <SelectTrigger id="reg-rol" className="h-10" aria-invalid={!!errors.rol}>
               <span className={form.rol ? "flex items-center gap-2" : "flex items-center gap-2 text-muted-foreground"}>
                 <UserCog className="h-4 w-4 shrink-0 opacity-70" />
                 <SelectValue placeholder="Selecciona tu rol" />
@@ -275,12 +275,12 @@ const Register = () => {
           <div className="space-y-2">
             <Label htmlFor="reg-password">Contraseña</Label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
                 id="reg-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Mínimo 6"
-                className="h-11 pl-10 pr-11"
+                className="h-10 pl-10 pr-11"
                 value={form.password}
                 onChange={(e) => update("password", e.target.value)}
                 disabled={submitting}
@@ -302,12 +302,12 @@ const Register = () => {
           <div className="space-y-2">
             <Label htmlFor="reg-confirm">Confirmar contraseña</Label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+              <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
                 id="reg-confirm"
                 type={showPassword ? "text" : "password"}
                 placeholder="Repite la clave"
-                className="h-11 pl-10"
+                className="h-10 pl-10"
                 value={form.confirmPassword}
                 onChange={(e) => update("confirmPassword", e.target.value)}
                 disabled={submitting}
@@ -320,13 +320,13 @@ const Register = () => {
         </div>
 
         {generalError && (
-          <Alert variant="destructive" className="border-destructive/30 bg-destructive/[0.06]">
+          <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>{generalError}</AlertDescription>
           </Alert>
         )}
 
-        <Button type="submit" className="h-12 w-full" size="lg" disabled={submitting}>
+        <Button type="submit" className="h-10 w-full" disabled={submitting}>
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -341,9 +341,9 @@ const Register = () => {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-center text-[13px] text-muted-foreground">
         ¿Ya tienes cuenta?{" "}
-        <Link to="/" className="font-semibold text-primary underline-offset-4 hover:underline">
+        <Link to="/" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
           Inicia sesión
         </Link>
       </p>

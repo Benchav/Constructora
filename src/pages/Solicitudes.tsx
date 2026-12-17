@@ -129,8 +129,8 @@ const Solicitudes = () => {
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="cyan" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
-          <KpiCard label="Dinero pendiente" value={dineroPendiente} hint="Esperando aprobación" icon={DollarSign} tone="warning" valueClassName={dineroPendiente > 0 ? "text-warning" : undefined} />
+          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="cyan" />
+          <KpiCard label="Dinero pendiente" value={dineroPendiente} hint="Esperando aprobación" icon={DollarSign} tone="warning" />
         </div>
 
         {loading ? (
@@ -160,7 +160,7 @@ const Solicitudes = () => {
                 <CardHeader className="flex-row items-center justify-between space-y-0">
                   <div>
                     <CardTitle>Solicitudes de materiales</CardTitle>
-                    <p className="mt-1 text-sm text-muted-foreground">{solicitudesMateriales.length} solicitudes registradas</p>
+                    <p className="mt-1 text-[13px] text-muted-foreground">{solicitudesMateriales.length} solicitudes registradas</p>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -170,7 +170,7 @@ const Solicitudes = () => {
                   <>
                   <div className="space-y-3 md:hidden">
                     {solicitudesMateriales.map((solicitud) => (
-                      <div key={solicitud.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                      <div key={solicitud.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="truncate font-semibold text-foreground">{solicitud.item}</p>
@@ -301,7 +301,7 @@ const Solicitudes = () => {
                 <CardHeader className="flex-row items-center justify-between space-y-0">
                   <div>
                     <CardTitle>Solicitudes de dinero</CardTitle>
-                    <p className="mt-1 text-sm text-muted-foreground">{solicitudesDinero.length} solicitudes registradas</p>
+                    <p className="mt-1 text-[13px] text-muted-foreground">{solicitudesDinero.length} solicitudes registradas</p>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -311,7 +311,7 @@ const Solicitudes = () => {
                   <>
                   <div className="space-y-3 md:hidden">
                     {solicitudesDinero.map((solicitud) => (
-                      <div key={solicitud.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                      <div key={solicitud.id} className="rounded-xl border border-border bg-card p-4 shadow-card">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="truncate font-semibold text-foreground">{solicitud.motivo}</p>

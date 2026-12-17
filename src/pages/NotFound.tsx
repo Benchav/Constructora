@@ -13,23 +13,27 @@ const NotFound = () => {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-sidebar-panel px-4">
-      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center backdrop-blur-sm">
-        <div className="mb-6 flex items-center justify-center gap-3">
-          <BrandMark />
-          <span className="font-display text-base font-bold text-white">
-            Construct<span className="text-brand-accent">ERP</span>
+      <div className="bg-blueprint pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative w-full max-w-[400px] rounded-xl border border-white/10 bg-white/[0.03] p-8 text-center">
+        <div className="mb-6 flex items-center justify-center gap-2.5">
+          <BrandMark className="bg-white/[0.09] text-white ring-1 ring-white/10" />
+          <span className="font-display text-[14px] font-semibold text-white">
+            Construct<span className="text-white/50">ERP</span>
           </span>
         </div>
-        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-brand">
-          <Compass className="h-5 w-5" />
+        <span className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-white/70">
+          <Compass className="h-4 w-4" />
         </span>
-        <p className="font-display text-5xl font-extrabold tracking-tight text-white">404</p>
-        <h1 className="mt-2 font-display text-lg font-semibold text-white/90">Esta ruta no existe</h1>
-        <p className="mx-auto mt-2 max-w-xs text-sm text-white/50">
+        <p className="font-display text-[44px] font-semibold leading-none tracking-[-0.04em] text-white">404</p>
+        <h1 className="mt-3 font-display text-[15px] font-medium text-white/90">Esta ruta no existe</h1>
+        <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-white/45">
           No encontramos la página que buscas o no tienes permisos para verla.
         </p>
-        <Button asChild className="mt-6 h-11 w-full gap-2">
+        <Button
+          asChild
+          variant="outline"
+          className="mt-6 h-10 w-full gap-2 border-white/15 bg-white/[0.06] text-white hover:border-white/25 hover:bg-white/[0.1]"
+        >
           <Link to="/">
             <ArrowLeft className="h-4 w-4" />
             Volver al inicio
