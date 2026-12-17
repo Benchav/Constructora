@@ -319,6 +319,7 @@ const GestionFinanzas = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="emerald"
           icon={Wallet}
           eyebrow="Finanzas y recursos"
           title="Gestión Financiera"
@@ -350,7 +351,7 @@ const GestionFinanzas = () => {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard
             label="Total ingresos"
             value={`$${totalIngresos.toLocaleString()}`}
@@ -368,11 +369,12 @@ const GestionFinanzas = () => {
             valueClassName="text-destructive"
           />
           <KpiCard
+            className="col-span-2 lg:col-span-1"
             label="Balance"
             value={`$${(totalIngresos - totalCostos).toLocaleString()}`}
             hint="Ingresos menos costos"
             icon={Wallet}
-            tone={totalIngresos - totalCostos >= 0 ? "primary" : "destructive"}
+            tone={totalIngresos - totalCostos >= 0 ? "violet" : "destructive"}
             valueClassName={totalIngresos - totalCostos >= 0 ? "text-success" : "text-destructive"}
           />
         </div>
@@ -400,7 +402,55 @@ const GestionFinanzas = () => {
             ) : filteredFinanzas.length === 0 ? (
               <EmptyState icon={Wallet} title="Sin movimientos" description={searchTerm ? "No hay movimientos que coincidan con tu búsqueda." : "Registra el primer ingreso o costo para empezar el control financiero."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredFinanzas.map((finanza) => (
+                  <div key={finanza.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{finanza.descripcion}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          {finanza.fecha ? new Date(finanza.fecha).toLocaleDateString('es-ES') : '-'} ·{" "}
+                          {proyectos.find((p) => p.id === finanza.proyectoId)?.nombre ?? finanza.proyectoId}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="outline"
+                        className={
+                          finanza.tipo === 'Ingreso'
+                            ? 'shrink-0 border-success/30 bg-success/10 text-success'
+                            : 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                        }
+                      >
+                        {finanza.tipo}
+                      </Badge>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{finanza.categoria || 'Sin categoría'}</p>
+                        <p className={`tabular mt-0.5 font-display text-lg font-bold ${finanza.tipo === 'Ingreso' ? 'text-success' : 'text-destructive'}`}>
+                          ${(Number(finanza.monto) || 0).toLocaleString()}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(finanza)} aria-label="Editar movimiento">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                          onClick={() => openDeleteDialog(finanza.id)}
+                          aria-label="Eliminar movimiento"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -461,6 +511,7 @@ const GestionFinanzas = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

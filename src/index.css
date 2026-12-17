@@ -45,6 +45,15 @@
     --warning: 32 95% 44%;
     --warning-foreground: 0 0% 100%;
 
+    --violet: 262 72% 56%;
+    --violet-foreground: 0 0% 100%;
+
+    --cyan: 192 84% 40%;
+    --cyan-foreground: 0 0% 100%;
+
+    --rose: 340 76% 52%;
+    --rose-foreground: 0 0% 100%;
+
     /* Tokens de marca para superficies oscuras */
     --brand: 213 94% 74%;
     --brand-accent: 36 96% 58%;
@@ -58,11 +67,11 @@
     --sidebar-border: 218 32% 20%;
     --sidebar-ring: 36 96% 58%;
 
-    --chart-1: 219 76% 42%;
-    --chart-2: 32 95% 52%;
-    --chart-3: 158 64% 38%;
-    --chart-4: 262 60% 58%;
-    --chart-5: 199 80% 46%;
+    --chart-1: 217 91% 55%;
+    --chart-2: 36 96% 54%;
+    --chart-3: 158 72% 38%;
+    --chart-4: 262 72% 60%;
+    --chart-5: 192 84% 44%;
   }
 
   .dark {
@@ -100,6 +109,15 @@
     --warning: 32 95% 54%;
     --warning-foreground: 222 47% 8%;
 
+    --violet: 262 80% 68%;
+    --violet-foreground: 222 47% 8%;
+
+    --cyan: 190 82% 54%;
+    --cyan-foreground: 222 47% 8%;
+
+    --rose: 340 80% 64%;
+    --rose-foreground: 222 47% 8%;
+
     --brand: 213 94% 76%;
     --brand-accent: 36 96% 62%;
 
@@ -112,11 +130,11 @@
     --sidebar-border: 220 26% 16%;
     --sidebar-ring: 36 96% 58%;
 
-    --chart-1: 213 84% 62%;
-    --chart-2: 32 95% 58%;
-    --chart-3: 158 60% 48%;
-    --chart-4: 262 60% 66%;
-    --chart-5: 199 80% 56%;
+    --chart-1: 213 94% 68%;
+    --chart-2: 36 96% 60%;
+    --chart-3: 158 64% 50%;
+    --chart-4: 262 82% 72%;
+    --chart-5: 190 85% 58%;
   }
 }
 
@@ -166,8 +184,37 @@
 
   .bg-sidebar-panel {
     background:
-      radial-gradient(120% 80% at 0% 0%, hsl(219 76% 28% / 0.55) 0%, transparent 60%),
-      linear-gradient(180deg, hsl(var(--sidebar-background)) 0%, hsl(222 47% 9%) 100%);
+      radial-gradient(90% 55% at 0% 0%, hsl(221 84% 38% / 0.75) 0%, transparent 62%),
+      radial-gradient(70% 45% at 100% 32%, hsl(190 85% 40% / 0.22) 0%, transparent 60%),
+      radial-gradient(60% 40% at 0% 100%, hsl(36 96% 54% / 0.14) 0%, transparent 60%),
+      linear-gradient(180deg, hsl(224 50% 12%) 0%, hsl(222 47% 8%) 100%);
+  }
+
+  /* Fondo con halos de color muy suaves para el área de trabajo */
+  .bg-aurora {
+    background-image:
+      radial-gradient(55% 45% at 8% 0%, hsl(217 91% 60% / 0.10) 0%, transparent 60%),
+      radial-gradient(45% 40% at 100% 4%, hsl(36 96% 58% / 0.09) 0%, transparent 60%),
+      radial-gradient(50% 45% at 65% 100%, hsl(262 72% 56% / 0.07) 0%, transparent 65%);
+  }
+
+  .bg-gradient-brand {
+    background-image: linear-gradient(135deg, hsl(222 76% 24%) 0%, hsl(219 76% 36%) 48%, hsl(198 86% 42%) 100%);
+  }
+
+  .bg-gradient-accent {
+    background-image: linear-gradient(135deg, hsl(36 96% 58%) 0%, hsl(22 92% 54%) 100%);
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(217 91% 52%) 45%, hsl(190 85% 42%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 
   .page-enter {
@@ -253,6 +300,13 @@
 }
 
 /* Respeta la preferencia de movimiento reducido */
+/* En móvil/tablet, los toasts se elevan por encima de la navegación inferior */
+@media (max-width: 1023px) {
+  [data-sonner-toaster] {
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

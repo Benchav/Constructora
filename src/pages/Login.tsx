@@ -82,7 +82,7 @@ const Login = () => {
 
       <div className="mb-7">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/80">Acceso al sistema</p>
-        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Bienvenido de nuevo</h1>
+        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Bienvenido de <span className="text-gradient-brand">nuevo</span></h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Ingresa con tus credenciales para continuar gestionando tus proyectos.
         </p>

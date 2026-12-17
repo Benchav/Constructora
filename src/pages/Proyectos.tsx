@@ -55,6 +55,7 @@ const Proyectos = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="blue"
           icon={Building2}
           eyebrow="Dirección"
           title="Todos los Proyectos"
@@ -65,10 +66,10 @@ const Proyectos = () => {
           <LoadingState label="Cargando proyectos…" variant="cards" />
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
               <KpiCard label="Proyectos" value={proyectos.length} hint="Registrados" icon={Layers} tone="primary" />
               <KpiCard label="En curso" value={enCurso} hint="Actualmente en ejecución" icon={HardHat} tone="success" />
-              <KpiCard label="Presupuesto total" value={presupuestoLabel} hint="Cartera de proyectos" icon={Wallet} tone="warning" />
+              <KpiCard className="col-span-2 lg:col-span-1" label="Presupuesto total" value={presupuestoLabel} hint="Cartera de proyectos" icon={Wallet} tone="violet" />
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

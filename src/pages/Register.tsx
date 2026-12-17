@@ -176,7 +176,7 @@ const Register = () => {
 
       <div className="mb-6">
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/80">Registro de usuario</p>
-        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Solicitar acceso</h1>
+        <h1 className="font-display text-[28px] font-bold tracking-tight text-foreground">Solicitar <span className="text-gradient-brand">acceso</span></h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Completa tus datos y un administrador habilitará tu cuenta con el rol correspondiente.
         </p>

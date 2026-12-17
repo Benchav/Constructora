@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { DynamicSidebar } from "./DynamicSidebar";
+import { MobileBottomNav } from "./MobileBottomNav";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -11,7 +12,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen w-full bg-background lg:flex">
+    <div className="bg-aurora relative min-h-screen w-full bg-background lg:flex">
       <div className="sticky top-0 hidden h-screen w-[272px] shrink-0 lg:block">
         <DynamicSidebar />
       </div>
@@ -21,12 +22,14 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         <main className="flex-1">
           <div
             key={location.pathname}
-            className="page-enter mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
+            className="page-enter mx-auto w-full max-w-[1440px] px-4 pb-28 pt-5 sm:px-6 sm:pt-6 lg:px-8 lg:pb-8 lg:pt-8"
           >
             {children}
           </div>
         </main>
       </div>
+
+      <MobileBottomNav />
     </div>
   );
 };

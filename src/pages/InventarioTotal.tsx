@@ -92,14 +92,15 @@ const InventarioTotal = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="cyan"
           icon={Package}
           eyebrow="Finanzas y recursos"
           title="Inventario Total de la Empresa"
           description="Vista consolidada del inventario en todos los proyectos."
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <KpiCard label="Total de items" value={totalItems} hint="Registros en inventario" icon={Layers} tone="primary" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          <KpiCard label="Total de items" value={totalItems} hint="Registros en inventario" icon={Layers} tone="cyan" />
           <KpiCard
             label="Items críticos"
             value={itemsCriticos}
@@ -108,7 +109,7 @@ const InventarioTotal = () => {
             tone="destructive"
             valueClassName={itemsCriticos > 0 ? "text-destructive" : undefined}
           />
-          <KpiCard label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="warning" />
+          <KpiCard className="col-span-2 lg:col-span-1" label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="violet" />
         </div>
 
         <Card>
@@ -151,7 +152,44 @@ const InventarioTotal = () => {
             ) : filteredInventario.length === 0 ? (
               <EmptyState icon={Search} title="Sin resultados" description="No hay items que coincidan con los filtros seleccionados." />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredInventario.map((item) => {
+                  const stock = item.stock ?? 0;
+                  const estado = stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal';
+                  return (
+                    <div key={item.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-foreground">{item.item ?? "N/A"}</p>
+                          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                            {proyectos.find((p) => p.id === item.proyectoId)?.nombre ?? "N/A"}
+                          </p>
+                        </div>
+                        <Badge
+                          variant="outline"
+                          className={
+                            stock < 20
+                              ? 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                              : stock < 50
+                                ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                                : 'shrink-0 border-success/30 bg-success/10 text-success'
+                          }
+                        >
+                          {estado}
+                        </Badge>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-3">
+                        <span className="text-xs text-muted-foreground">
+                          Unidad: <span className="font-medium text-foreground">{item.unidad ?? "N/A"}</span>
+                        </span>
+                        <span className="tabular font-display text-xl font-bold text-foreground">{stock}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -195,6 +233,7 @@ const InventarioTotal = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

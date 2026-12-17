@@ -52,15 +52,15 @@ export const DynamicSidebar = ({ onNavigate }: DynamicSidebarProps) => {
                       cn(
                         "group relative flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition-colors",
                         isActive
-                          ? "bg-white/[0.09] text-white"
-                          : "text-sidebar-foreground/80 hover:bg-white/[0.05] hover:text-white",
+                          ? "bg-gradient-to-r from-white/[0.16] to-white/[0.04] text-white shadow-[inset_0_1px_0_0_hsl(0_0%_100%/0.08)]"
+                          : "text-sidebar-foreground/80 hover:bg-white/[0.06] hover:text-white",
                       )
                     }
                   >
                     {({ isActive }) => (
                       <>
                         {isActive && (
-                          <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-accent" />
+                          <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-gradient-to-b from-amber-300 to-orange-500 shadow-[0_0_12px_hsl(36_96%_58%/0.8)]" />
                         )}
                         <item.icon
                           className={cn(

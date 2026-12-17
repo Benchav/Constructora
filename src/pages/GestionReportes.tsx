@@ -299,6 +299,7 @@ const GestionReportes = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="violet"
           icon={ClipboardList}
           eyebrow="Operación de obra"
           title="Reportes Diarios de Obra"

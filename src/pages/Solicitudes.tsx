@@ -121,6 +121,7 @@ const Solicitudes = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="amber"
           icon={FileStack}
           eyebrow="Comercial"
           title="Gestión de Solicitudes"
@@ -128,7 +129,7 @@ const Solicitudes = () => {
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="primary" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
+          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="cyan" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
           <KpiCard label="Dinero pendiente" value={dineroPendiente} hint="Esperando aprobación" icon={DollarSign} tone="warning" valueClassName={dineroPendiente > 0 ? "text-warning" : undefined} />
         </div>
 
@@ -166,7 +167,60 @@ const Solicitudes = () => {
                   {solicitudesMateriales.length === 0 ? (
                     <EmptyState icon={Package} title="Sin solicitudes de materiales" description="No hay pedidos de material registrados por las obras." />
                   ) : (
-                  <div className="overflow-x-auto">
+                  <>
+                  <div className="space-y-3 md:hidden">
+                    {solicitudesMateriales.map((solicitud) => (
+                      <div key={solicitud.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-foreground">{solicitud.item}</p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {getProjectName(solicitud.proyectoId)} · {solicitud.fecha ? new Date(solicitud.fecha).toLocaleDateString('es-ES') : "-"}
+                            </p>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className={
+                              solicitud.estado === 'Pendiente'
+                                ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                                : solicitud.estado === 'Aprobada'
+                                  ? 'shrink-0 border-success/30 bg-success/10 text-success'
+                                  : 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                            }
+                          >
+                            {solicitud.estado}
+                          </Badge>
+                        </div>
+                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-sm">
+                          <span className="text-muted-foreground">
+                            Cantidad: <span className="tabular font-bold text-foreground">{solicitud.cantidad}</span>
+                          </span>
+                          <span className="truncate text-xs text-muted-foreground">{solicitud.solicitante}</span>
+                        </div>
+                        {solicitud.estado === 'Pendiente' && (
+                          <div className="mt-3 grid grid-cols-2 gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-11 gap-1 text-success hover:border-success/40 hover:bg-success/10 hover:text-success"
+                              onClick={() => handleUpdateMaterial(solicitud.id, 'Aprobada')}
+                            >
+                              <CheckCircle className="h-4 w-4" /> Aprobar
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-11 gap-1 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                              onClick={() => handleUpdateMaterial(solicitud.id, 'Rechazada')}
+                            >
+                              <XCircle className="h-4 w-4" /> Rechazar
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="hidden overflow-x-auto md:block">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -235,6 +289,7 @@ const Solicitudes = () => {
                       </TableBody>
                     </Table>
                   </div>
+                  </>
                   )}
                 </CardContent>
               </Card>
@@ -253,7 +308,60 @@ const Solicitudes = () => {
                   {solicitudesDinero.length === 0 ? (
                     <EmptyState icon={DollarSign} title="Sin solicitudes de dinero" description="No hay solicitudes de fondos registradas por las obras." />
                   ) : (
-                  <div className="overflow-x-auto">
+                  <>
+                  <div className="space-y-3 md:hidden">
+                    {solicitudesDinero.map((solicitud) => (
+                      <div key={solicitud.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-foreground">{solicitud.motivo}</p>
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {getProjectName(solicitud.proyectoId)} · {solicitud.fecha ? new Date(solicitud.fecha).toLocaleDateString('es-ES') : "-"}
+                            </p>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className={
+                              solicitud.estado === 'Pendiente'
+                                ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                                : solicitud.estado === 'Aprobada'
+                                  ? 'shrink-0 border-success/30 bg-success/10 text-success'
+                                  : 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                            }
+                          >
+                            {solicitud.estado}
+                          </Badge>
+                        </div>
+                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                          <span className="tabular font-display text-lg font-bold text-foreground">
+                            ${(Number(solicitud.monto) || 0).toLocaleString()}
+                          </span>
+                          <span className="truncate text-xs text-muted-foreground">{solicitud.solicitante}</span>
+                        </div>
+                        {solicitud.estado === 'Pendiente' && (
+                          <div className="mt-3 grid grid-cols-2 gap-2">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-11 gap-1 text-success hover:border-success/40 hover:bg-success/10 hover:text-success"
+                              onClick={() => handleUpdateDinero(solicitud.id, 'Aprobada')}
+                            >
+                              <CheckCircle className="h-4 w-4" /> Aprobar
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-11 gap-1 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                              onClick={() => handleUpdateDinero(solicitud.id, 'Rechazada')}
+                            >
+                              <XCircle className="h-4 w-4" /> Rechazar
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="hidden overflow-x-auto md:block">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -324,6 +432,7 @@ const Solicitudes = () => {
                       </TableBody>
                     </Table>
                   </div>
+                  </>
                   )}
                 </CardContent>
               </Card>
