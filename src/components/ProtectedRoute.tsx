@@ -27,8 +27,11 @@ export const ProtectedRoute = ({ children, roles }: ProtectedRouteProps) => {
   // redirecciones prematuras (esto evita que desaparezca la sidebar momentáneamente).
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-sm text-muted-foreground">Cargando sesión...</div>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <span className="h-9 w-9 animate-spin rounded-full border-2 border-muted border-t-primary" aria-hidden="true" />
+          <p className="text-sm text-muted-foreground">Verificando sesión…</p>
+        </div>
       </div>
     );
   }

@@ -34,7 +34,7 @@ Capturas en vivo a 1440 px (usuario demo `ceo` / `123`) guardadas en `~/workspac
 
 ## Etapas
 
-- [ ] **E1. Sistema de diseño + shell** — `index.css`, `tailwind.config.ts`, `index.html`, primitivos `ui/*` (card, button, input, badge, table, dialog, select, textarea, label, tabs, alert), `components/layout/*` (nav-items, sidebar, navbar, layout, PageHeader), `components/ui/kpi-card.tsx`, `empty-state.tsx`, `loading-state.tsx`, `pages/NotFound.tsx`, `ProtectedRoute` loader.
+- [x] **E1. Sistema de diseño + shell** — `index.css`, `tailwind.config.ts`, `index.html`, primitivos `ui/*` (card, button, input, badge, table, dialog, select, textarea, label, tabs, alert), `components/layout/*` (nav-items, sidebar, navbar, layout, PageHeader), `components/ui/kpi-card.tsx`, `empty-state.tsx`, `loading-state.tsx`, `pages/NotFound.tsx`, `ProtectedRoute` loader.
   - Aceptación: build + tsc verdes; navegación agrupada filtra por rol igual que antes; sidebar oscura en desktop, drawer en móvil; targets ≥ 44 px.
 - [ ] **E2. Autenticación** — `pages/Login.tsx`, `pages/Register.tsx`, ruta `/registro` en `App.tsx`, ajuste de normalización de roles en Login.
   - Aceptación: login demo `ceo/123` entra al dashboard; botón "Usar credenciales demo" rellena el formulario; toggle de contraseña; registro valida y muestra estado de éxito honesto; sin scroll a 900 px de alto.
