@@ -324,6 +324,7 @@ const GestionInventario = () => {
             tone="destructive"
           />
           <KpiCard
+            className="col-span-2 lg:col-span-1"
             label="Unidades en stock"
             value={inventarioFiltrado.reduce((sum, i) => sum + (i.stock ?? 0), 0).toLocaleString()}
             hint="Suma de existencias"
@@ -375,7 +376,59 @@ const GestionInventario = () => {
             ) : inventarioFiltrado.length === 0 ? (
               <EmptyState icon={Package} title="Sin materiales" description={searchTerm ? "No hay items que coincidan con tu búsqueda." : "Agrega el primer material para empezar a controlar el inventario de la obra."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {inventarioFiltrado.map((item) => {
+                  const stock = item.stock ?? 0;
+                  const estado = stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal';
+                  return (
+                    <div key={item.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-foreground">{item.item}</p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">Unidad: {item.unidad}</p>
+                        </div>
+                        <Badge
+                          variant="outline"
+                          className={
+                            stock < 20
+                              ? 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                              : stock < 50
+                                ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                                : 'shrink-0 border-success/30 bg-success/10 text-success'
+                          }
+                        >
+                          {estado}
+                        </Badge>
+                      </div>
+                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/60 pt-3">
+                        <span className="tabular font-display text-xl font-bold text-foreground">{stock}</span>
+                        <div className="flex gap-1.5">
+                          <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleStockChange(item.id, 10)} aria-label="Registrar entrada de 10 unidades">
+                            <ArrowUp className="h-4 w-4 text-success" />
+                          </Button>
+                          <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleStockChange(item.id, -10)} aria-label="Registrar salida de 10 unidades">
+                            <ArrowDown className="h-4 w-4 text-destructive" />
+                          </Button>
+                          <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(item)} aria-label="Editar item">
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                            onClick={() => openDeleteDialog(item.id)}
+                            aria-label="Eliminar item"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -442,6 +495,7 @@ const GestionInventario = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

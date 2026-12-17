@@ -347,7 +347,47 @@ const GestionRRHH = () => {
             ) : filteredEmpleados.length === 0 ? (
               <EmptyState icon={Users} title="Sin empleados" description={searchTerm ? "No hay empleados que coincidan con tu búsqueda." : "Agrega el primer empleado para gestionar la nómina y asignaciones."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredEmpleados.map((empleado) => (
+                  <div key={empleado.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
+                        {getInitials(empleado.nombre)}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{empleado.nombre}</p>
+                        <p className="truncate text-xs text-muted-foreground">{empleado.puesto}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Proyecto</p>
+                        <p className="truncate text-sm font-medium text-foreground">{getProjectName(empleado.proyectoAsignadoId)}</p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Salario</p>
+                        <p className="tabular font-display text-lg font-bold text-foreground">${(Number(empleado.salario) || 0).toLocaleString()}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex justify-end gap-2 border-t border-border/60 pt-3">
+                      <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(empleado)} aria-label="Editar empleado">
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => openDeleteDialog(empleado.id)}
+                        aria-label="Eliminar empleado"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -396,6 +436,7 @@ const GestionRRHH = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

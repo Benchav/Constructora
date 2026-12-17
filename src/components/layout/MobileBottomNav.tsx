@@ -61,7 +61,7 @@ export const MobileBottomNav = () => {
   return (
     <nav
       aria-label="Navegación móvil"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-white/90 shadow-[0_-10px_30px_-14px_rgba(15,23,41,0.35)] backdrop-blur-md lg:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-white/95 shadow-[0_-10px_30px_-14px_rgba(15,23,41,0.35)] backdrop-blur-md lg:hidden"
     >
       <div
         className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-blue-600 via-cyan-400 to-amber-400 opacity-70"

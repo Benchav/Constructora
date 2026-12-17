@@ -391,7 +391,38 @@ const GestionCalidad = () => {
             ) : filteredInspecciones.length === 0 ? (
               <EmptyState icon={CheckCircle} title="Sin inspecciones" description={searchTerm ? "No hay inspecciones que coincidan con tu búsqueda." : "Registra la primera inspección de calidad de la obra."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredInspecciones.map((i) => (
+                  <div key={i.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{i.fase}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          {getProjectName(i.proyectoId)} · {i.fecha ? new Date(i.fecha).toLocaleDateString('es-ES') : "N/A"}
+                        </p>
+                      </div>
+                      {renderResultadoBadge(i.resultado)}
+                    </div>
+                    {i.observaciones && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{i.observaciones}</p>}
+                    <div className="mt-3 flex justify-end gap-2 border-t border-border/60 pt-3">
+                      <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(i)} aria-label="Editar inspección">
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => openDeleteDialog(i.id)}
+                        aria-label="Eliminar inspección"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -433,6 +464,7 @@ const GestionCalidad = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

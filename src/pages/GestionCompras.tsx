@@ -417,7 +417,44 @@ const GestionCompras = () => {
             ) : filteredOC.length === 0 ? (
               <EmptyState icon={Truck} title="Sin órdenes de compra" description={searchTerm ? "No hay órdenes que coincidan con tu búsqueda." : "Registra la primera orden de compra para abastecer tus obras."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredOC.map((oc) => (
+                  <div key={oc.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{oc.proveedor}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">OC #{oc.id} · {getProjectName(oc.proyectoId)}</p>
+                      </div>
+                      {renderStatusBadge(oc.estado)}
+                    </div>
+                    <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{oc.items}</p>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {oc.fechaPedido ? new Date(oc.fechaPedido).toLocaleDateString('es-ES') : "Sin fecha"}
+                        </p>
+                        <p className="tabular mt-0.5 font-display text-lg font-bold text-foreground">${(Number(oc.montoTotal) || 0).toLocaleString()}</p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(oc)} aria-label="Editar orden">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                          onClick={() => openDeleteDialog(oc.id)}
+                          aria-label="Eliminar orden"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -456,6 +493,7 @@ const GestionCompras = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

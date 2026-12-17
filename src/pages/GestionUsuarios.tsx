@@ -270,7 +270,44 @@ const handleUpdate = async () => {
             ) : filteredUsuarios.length === 0 ? (
               <EmptyState icon={UserCog} title="Sin usuarios" description={searchTerm ? "No hay usuarios que coincidan con tu búsqueda." : "Crea la primera cuenta para que tu equipo pueda acceder al sistema."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredUsuarios.map((usuario) => (
+                  <div key={usuario.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
+                        {getInitials(usuario.nombre)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold text-foreground">{usuario.nombre}</p>
+                        <p className="truncate font-mono text-xs text-foreground/70">@{usuario.username}</p>
+                      </div>
+                      <Badge variant="outline" className="shrink-0 border-primary/25 bg-primary/[0.07] text-primary">{usuario.rol}</Badge>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+                        <Building2 className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{usuario.proyecto ? getProjectName(usuario.proyecto) : "Sin asignar"}</span>
+                      </p>
+                      <div className="flex shrink-0 gap-2">
+                        <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(usuario)} aria-label="Editar usuario">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                          onClick={() => handleDelete(usuario.id)}
+                          aria-label="Eliminar usuario"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -320,6 +357,7 @@ const handleUpdate = async () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

@@ -308,7 +308,7 @@ const GestionLicitaciones = () => {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard label="Ganadas" value={ganadas} hint="Licitaciones adjudicadas" icon={Trophy} tone="success" valueClassName="text-success" />
           <KpiCard label="Presentadas" value={presentadas} hint="Propuestas en evaluación" icon={Briefcase} tone="violet" />
-          <KpiCard label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" valueClassName="text-warning" />
+          <KpiCard className="col-span-2 lg:col-span-1" label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" valueClassName="text-warning" />
         </div>
 
         <Card>
@@ -334,7 +334,60 @@ const GestionLicitaciones = () => {
             ) : filteredLicitaciones.length === 0 ? (
               <EmptyState icon={Briefcase} title="Sin licitaciones" description={searchTerm ? "No hay licitaciones que coincidan con tu búsqueda." : "Registra la primera licitación para dar seguimiento a tus propuestas."} />
             ) : (
-              <div className="overflow-x-auto">
+              <>
+              <div className="space-y-3 md:hidden">
+                {filteredLicitaciones.map((licitacion) => (
+                  <div key={licitacion.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-card">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-foreground">{licitacion.nombre}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          Límite: {licitacion.fechaLimite ? new Date(licitacion.fechaLimite).toLocaleDateString('es-ES') : "-"}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="outline"
+                        className={
+                          licitacion.estado === 'Ganada'
+                            ? 'shrink-0 border-success/30 bg-success/10 text-success'
+                            : licitacion.estado === 'Presentada'
+                              ? 'shrink-0 border-primary/30 bg-primary/10 text-primary'
+                              : licitacion.estado === 'Perdida'
+                                ? 'shrink-0 border-destructive/30 bg-destructive/10 text-destructive'
+                                : licitacion.estado === 'En Preparacion'
+                                  ? 'shrink-0 border-warning/30 bg-warning/10 text-warning'
+                                  : 'shrink-0'
+                        }
+                      >
+                        {licitacion.estado}
+                      </Badge>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/60 pt-3">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Monto propuesta</p>
+                        <p className="tabular mt-0.5 font-display text-lg font-bold text-foreground">
+                          ${(Number(licitacion.monto) || 0).toLocaleString()}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => handleEdit(licitacion)} aria-label="Editar licitación">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-11 w-11 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                          onClick={() => openDeleteDialog(licitacion.id)}
+                          aria-label="Eliminar licitación"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -391,6 +444,7 @@ const GestionLicitaciones = () => {
                   </TableBody>
                 </Table>
               </div>
+              </>
             )}
           </CardContent>
         </Card>

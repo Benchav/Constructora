@@ -191,7 +191,7 @@ const MiProyecto = () => {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard label="Personal asignado" value={empleados.length} hint="Empleados activos" icon={Users} tone="primary" />
           <KpiCard label="Items en inventario" value={inventario.length} hint="Tipos de materiales" icon={Package} tone="warning" />
-          <KpiCard label="Planos disponibles" value={planos.length} hint="Documentos técnicos" icon={FileText} tone="success" />
+          <KpiCard className="col-span-2 lg:col-span-1" label="Planos disponibles" value={planos.length} hint="Documentos técnicos" icon={FileText} tone="success" />
         </div>
 
         <Card>
