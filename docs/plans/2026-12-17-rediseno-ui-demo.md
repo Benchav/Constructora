@@ -44,7 +44,7 @@ Capturas en vivo a 1440 px (usuario demo `ceo` / `123`) guardadas en `~/workspac
 - [x] **E5. Finanzas y recursos** — `GestionFinanzas.tsx`, `GestionCompras.tsx`, `InventarioTotal.tsx`, `GestionInventario.tsx`.
 - [x] **E6. Operación de obra** — `GestionReportes.tsx`, `GestionPlanos.tsx`, `GestionCalidad.tsx`, `GestionSeguridad.tsx`.
 - [x] **E7. Comercial y administración** — `GestionLicitaciones.tsx`, `Solicitudes.tsx`, `GestionRRHH.tsx`, `GestionUsuarios.tsx`.
-- [ ] **E8. QA y cierre** — `tsc`, `npm run build`, QA real en navegador 1440/390 (overflow, targets, foco, contraste), preview deploy de Vercel y verificación de URL. Merge a `main` + push solo con confirmación del usuario.
+- [x] **E8. QA y cierre** — `tsc`, `npm run build`, QA real en navegador 1440/390 (overflow, targets, foco, contraste), preview deploy de Vercel y verificación de URL. Merge a `main` + push solo con confirmación del usuario.
 
 ## Validación por etapa
 
@@ -61,4 +61,14 @@ Capturas en vivo a 1440 px (usuario demo `ceo` / `123`) guardadas en `~/workspac
 
 ## Estado final
 
-_(pendiente de cierre)_
+- Rama `feat/rediseno-ui-demo` con commits atómicos por etapa. `git status` limpio.
+- Gates: `npx tsc -p tsconfig.app.json --noEmit` OK; `npm run build` OK.
+- QA real (build de `npm run preview` en `http://localhost:4173` contra la API de producción):
+  - 16 rutas a 1440 px: `scrollWidth === clientWidth` en todas; H1 correcto y datos reales presentes (5 movimientos en Finanzas, 3 órdenes de compra, 7 items en Inventario Total, 4 en Calidad, 6 en Seguridad, 15 usuarios, etc.).
+  - 390 px: 0 fallos de overflow en las 16 rutas; botones de header 44×44; drawer 280 px con 16 enlaces / filtrado por rol. 768 px sin overflow.
+  - Foco real con Tab (CDP): outline sólido de 2 px (`rgb(20,63,144)`) en los enlaces del sidebar.
+  - Contraste WCAG medido: h1 16.65:1 · subtítulo 9.13:1 · label KPI 5.33:1 · muted sobre fondo 4.95:1 · item sidebar 8.26:1 · grupo sidebar 5.18:1 · pie sidebar 6.9:1 · botón primario 9.81:1.
+  - Interacciones: login `ceo/123` → `/dashboard`; rol `jefe.juan/123` → `/mi-proyecto` con menú filtrado (7 enlaces); búsqueda en Finanzas filtra 5→1 fila; diálogo "Nuevo Movimiento" abre/cierra; `/registro` valida, guarda la solicitud en `localStorage` y muestra éxito; enlace login→registro OK.
+- Preview Vercel: deployment `constructora-j0y079sku-benchavs-projects.vercel.app` con HTTP 200, pero protegido por Vercel Authentication (SSO); la revisión pública se hará en producción tras el merge.
+- Nota de registro: la API solo expone `login/me/logout`; `/registro` es una solicitud de acceso en modo demo (localStorage) claramente etiquetada, sin simular cuentas reales.
+- Merge a `master` + push: pendiente de confirmación explícita del usuario.
