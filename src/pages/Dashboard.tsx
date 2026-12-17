@@ -233,7 +233,7 @@ const Dashboard = () => {
   const pendientesHero = data ? data.solicitudesDineroPendientes + data.solicitudesMaterialesPendientes : null;
 
   const header = (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(196_86%_42%)] p-5 text-white shadow-card-hover sm:p-8">
+    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(194_88%_32%)] p-5 text-white shadow-card-hover sm:p-8">
       <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-accent/35 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/25 blur-3xl" aria-hidden="true" />

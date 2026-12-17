@@ -47,4 +47,12 @@
 
 ## Estado final
 
-_(pendiente de cierre)_
+- Etapas E1–E4 commiteadas en `feat/ui-color-responsive-3d`. Gates: `npx tsc -p tsconfig.app.json --noEmit` OK; `npm run build` OK.
+- **Rendimiento (medido):** JS inicial del login **127.5 KB gzip** (antes 271.0 KB, **-53 %**); el Dashboard con Recharts viaja en un chunk lazy propio de **112.7 KB gzip** que solo se descarga al entrar al panel; `dist/index.html` solo precarga `react`; las 13 peticiones JS del login ya no incluyen Dashboard/Recharts.
+- **3D:** `/portafolio` monta **0 iframes** al entrar (3 botones "Ver en 3D"); al pulsar se abre un modal de 1100×685 con **1 iframe** (y a pantalla completa 390×844 en móvil); al cerrar el modal el iframe se desmonta (0 iframes). Aviso de espera a los 9 s + enlace "Abrir en Sketchfab" siempre disponible; `preconnect`/`dns-prefetch` solo al entrar al portafolio; CSP `frame-src` ampliada a `https://*.sketchfab.com`.
+- **QA navegador (preview local contra API de producción):**
+  - 1440 px: 16 rutas sin overflow; H1 correctos; gráficos renderizados (3 barras, 3 sectores de dona, 2 áreas).
+  - 390 px: 16 rutas sin overflow; **0 tablas visibles** (todas convertidas a tarjetas); bottom nav con 4 accesos + "Menú" según rol; diálogo en bottom-sheet (`x=0`, `w=390`, pegado a `bottom=844`).
+  - 768 px: dashboard, portafolio y usuarios sin overflow.
+- Nota: el título con emoji que muestra el navegador de pruebas es inyección del harness; el HTML servido (`curl`) contiene el título limpio.
+- Despliegue: merge `--no-ff` a `master`, push y verificación en `https://rikiconstructora.vercel.app` (pendiente de cierre tras `git push`).

@@ -20,7 +20,6 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom", "@tanstack/react-query"],
-          recharts: ["recharts"],
         },
       },
     },

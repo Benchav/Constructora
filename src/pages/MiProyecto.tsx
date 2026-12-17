@@ -156,7 +156,7 @@ const MiProyecto = () => {
         {backHeader}
 
         <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-card">
-          <div className="relative bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(196_86%_42%)] px-6 py-6">
+          <div className="relative bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(194_88%_32%)] px-6 py-6">
             <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-brand-accent/30 blur-3xl" aria-hidden="true" />
             <div className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-cyan-300/25 blur-3xl" aria-hidden="true" />
             <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
