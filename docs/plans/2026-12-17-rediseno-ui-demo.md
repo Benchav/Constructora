@@ -38,9 +38,9 @@ Capturas en vivo a 1440 px (usuario demo `ceo` / `123`) guardadas en `~/workspac
   - Aceptación: build + tsc verdes; navegación agrupada filtra por rol igual que antes; sidebar oscura en desktop, drawer en móvil; targets ≥ 44 px.
 - [x] **E2. Autenticación** — `pages/Login.tsx`, `pages/Register.tsx`, ruta `/registro` en `App.tsx`, ajuste de normalización de roles en Login.
   - Aceptación: login demo `ceo/123` entra al dashboard; botón "Usar credenciales demo" rellena el formulario; toggle de contraseña; registro valida y muestra estado de éxito honesto; sin scroll a 900 px de alto.
-- [ ] **E3. Dashboard** — `pages/Dashboard.tsx`.
+- [x] **E3. Dashboard** — `pages/Dashboard.tsx`.
   - Aceptación: 4 KPIs con `KpiCard`, gráficos sin recorte de eje, estados vacíos y skeleton; datos reales intactos.
-- [ ] **E4. Proyectos y portafolio** — `Proyectos.tsx`, `ProyectoDetalle.tsx`, `Portafolio.tsx`, `MiProyecto.tsx`.
+- [x] **E4. Proyectos y portafolio** — `Proyectos.tsx`, `ProyectoDetalle.tsx`, `Portafolio.tsx`, `MiProyecto.tsx`.
 - [ ] **E5. Finanzas y recursos** — `GestionFinanzas.tsx`, `GestionCompras.tsx`, `InventarioTotal.tsx`, `GestionInventario.tsx`.
 - [ ] **E6. Operación de obra** — `GestionReportes.tsx`, `GestionPlanos.tsx`, `GestionCalidad.tsx`, `GestionSeguridad.tsx`.
 - [ ] **E7. Comercial y administración** — `GestionLicitaciones.tsx`, `Solicitudes.tsx`, `GestionRRHH.tsx`, `GestionUsuarios.tsx`.
