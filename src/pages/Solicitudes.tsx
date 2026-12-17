@@ -121,6 +121,7 @@ const Solicitudes = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="amber"
           icon={FileStack}
           eyebrow="Comercial"
           title="Gestión de Solicitudes"
@@ -128,7 +129,7 @@ const Solicitudes = () => {
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="primary" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
+          <KpiCard label="Materiales pendientes" value={materialesPendientes} hint="Esperando aprobación" icon={Package} tone="cyan" valueClassName={materialesPendientes > 0 ? "text-warning" : undefined} />
           <KpiCard label="Dinero pendiente" value={dineroPendiente} hint="Esperando aprobación" icon={DollarSign} tone="warning" valueClassName={dineroPendiente > 0 ? "text-warning" : undefined} />
         </div>
 

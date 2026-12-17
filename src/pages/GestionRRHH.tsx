@@ -287,6 +287,7 @@ const GestionRRHH = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="cyan"
           icon={Users}
           eyebrow="Administración"
           title="Gestión de Recursos Humanos"
@@ -318,8 +319,8 @@ const GestionRRHH = () => {
           }
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <KpiCard label="Total empleados" value={empleados.length} hint="Personal registrado" icon={Users} tone="primary" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <KpiCard label="Total empleados" value={empleados.length} hint="Personal registrado" icon={Users} tone="cyan" />
           <KpiCard label="Nómina total mensual" value={`$${totalNomina.toLocaleString()}`} hint="Suma de salarios" icon={DollarSign} tone="success" valueClassName="text-success" />
         </div>
 

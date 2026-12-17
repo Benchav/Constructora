@@ -258,6 +258,7 @@ const GestionInventario = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="indigo"
           icon={ShoppingCart}
           eyebrow="Operación de obra"
           title="Inventario de Mi Obra"
@@ -313,7 +314,7 @@ const GestionInventario = () => {
           }
         />
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard label="Items registrados" value={inventarioFiltrado.length} hint="Materiales en este inventario" icon={Package} tone="primary" />
           <KpiCard
             label="Stock crítico"
@@ -327,7 +328,7 @@ const GestionInventario = () => {
             value={inventarioFiltrado.reduce((sum, i) => sum + (i.stock ?? 0), 0).toLocaleString()}
             hint="Suma de existencias"
             icon={Boxes}
-            tone="warning"
+            tone="violet"
           />
         </div>
 

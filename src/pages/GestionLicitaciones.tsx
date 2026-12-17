@@ -274,6 +274,7 @@ const GestionLicitaciones = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="violet"
           icon={Briefcase}
           eyebrow="Comercial"
           title="Gestión de Licitaciones"
@@ -304,9 +305,9 @@ const GestionLicitaciones = () => {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard label="Ganadas" value={ganadas} hint="Licitaciones adjudicadas" icon={Trophy} tone="success" valueClassName="text-success" />
-          <KpiCard label="Presentadas" value={presentadas} hint="Propuestas en evaluación" icon={Briefcase} tone="primary" />
+          <KpiCard label="Presentadas" value={presentadas} hint="Propuestas en evaluación" icon={Briefcase} tone="violet" />
           <KpiCard label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" valueClassName="text-warning" />
         </div>
 

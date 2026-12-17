@@ -9,6 +9,7 @@ const Portafolio = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="amber"
           icon={Trophy}
           eyebrow="Dirección"
           title="Portafolio de Proyectos"

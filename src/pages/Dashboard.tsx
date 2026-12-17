@@ -1,7 +1,6 @@
 // src/pages/Dashboard.tsx
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { KpiCard } from '@/components/ui/kpi-card';
@@ -22,6 +21,8 @@ import {
 } from 'lucide-react';
 import { Proyecto, Empleado, SolicitudDinero, SolicitudMaterial, Finanza } from '@/data/models';
 import {
+  Area,
+  AreaChart,
   BarChart,
   Bar,
   XAxis,
@@ -32,14 +33,13 @@ import {
   PieChart,
   Pie,
   Cell,
-  LineChart,
-  Line,
   Legend,
 } from 'recharts';
 import { useAuth } from '@/hooks/useAuth';
 
 // Colores para el gráfico de torta
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))'];
+const BAR_COLORS = ['hsl(217 91% 55%)', 'hsl(36 96% 54%)', 'hsl(158 72% 38%)', 'hsl(262 72% 60%)', 'hsl(192 84% 44%)'];
 
 // Helper para obtener el nombre corto del mes
 const getMonthShort = (dateStr: string | Date): string => {
@@ -229,19 +229,60 @@ const Dashboard = () => {
     fontSize: 12,
   } as const;
 
+  const today = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  const pendientesHero = data ? data.solicitudesDineroPendientes + data.solicitudesMaterialesPendientes : null;
+
   const header = (
-    <PageHeader
-      icon={LayoutDashboard}
-      eyebrow="Dirección"
-      title="Panel General"
-      description="Resumen operativo y financiero de todos tus proyectos."
-      actions={
-        <Button variant="outline" className="h-11 gap-2" onClick={() => setReloadKey((k) => k + 1)} disabled={loading}>
-          <RefreshCw className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
-          Actualizar
-        </Button>
-      }
-    />
+    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[hsl(224_78%_36%)] to-[hsl(196_86%_42%)] p-5 text-white shadow-card-hover sm:p-8">
+      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-accent/35 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute right-1/4 top-1/2 h-40 w-40 rounded-full bg-violet-400/25 blur-3xl" aria-hidden="true" />
+
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <p className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur">
+            <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-brand-accent" />
+            <span className="truncate">Dirección · {today}</span>
+          </p>
+          <h1 className="text-balance font-display text-[25px] font-extrabold leading-tight tracking-tight sm:text-[34px]">
+            Hola, {user?.nombre || user?.username || "equipo"}
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75 sm:text-[15px]">
+            Este es el pulso de tus obras: avance, equipo, solicitudes y flujo de caja en un solo lugar.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch">
+          <div className="flex min-w-[132px] items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-accent/25 text-brand-accent">
+              <Building2 className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/60">Proyectos</p>
+              <p className="tabular font-display text-lg font-bold leading-none">{data ? data.proyectosActivos : "—"}</p>
+            </div>
+          </div>
+          <div className="flex min-w-[132px] items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-300/25 text-cyan-100">
+              <Package className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-white/60">Pendientes</p>
+              <p className="tabular font-display text-lg font-bold leading-none">{pendientesHero !== null ? pendientesHero : "—"}</p>
+            </div>
+          </div>
+          <Button
+            onClick={() => setReloadKey((k) => k + 1)}
+            disabled={loading}
+            className="col-span-2 h-11 w-full gap-2 border border-white/20 bg-white/15 text-white shadow-none backdrop-blur hover:bg-white/25 hover:brightness-100 sm:col-span-1 sm:h-auto sm:min-h-[54px] sm:w-auto"
+          >
+            <RefreshCw className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+            Actualizar
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 
   if (!canViewDashboard && !authLoading) {
@@ -305,9 +346,9 @@ const Dashboard = () => {
       <div className="space-y-6">
         {header}
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           <KpiCard label="Proyectos activos" value={data.proyectosActivos} hint="En ejecución" icon={Building2} tone="primary" />
-          <KpiCard label="Empleados totales" value={data.totalEmpleados} hint="Activos en proyectos" icon={Users} tone="success" />
+          <KpiCard label="Empleados totales" value={data.totalEmpleados} hint="Activos en proyectos" icon={Users} tone="cyan" />
           <KpiCard
             label="Solicitudes de dinero"
             value={data.solicitudesDineroPendientes}
@@ -320,7 +361,7 @@ const Dashboard = () => {
             value={data.solicitudesMaterialesPendientes}
             hint={data.solicitudesMaterialesPendientes > 0 ? "Pendientes de aprobación" : "Sin pendientes"}
             icon={Package}
-            tone="primary"
+            tone="violet"
           />
         </div>
 
@@ -331,7 +372,7 @@ const Dashboard = () => {
                 <CardTitle>Rentabilidad por proyecto</CardTitle>
                 <p className="mt-1 text-sm text-muted-foreground">Ingresos menos costos registrados</p>
               </div>
-              <span className="hidden rounded-lg bg-primary/10 p-2 text-primary sm:flex">
+              <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-500/30 sm:flex">
                 <TrendingUp className="h-4 w-4" />
               </span>
             </CardHeader>
@@ -366,11 +407,15 @@ const Dashboard = () => {
                       contentStyle={tooltipStyle}
                       formatter={(value: any) => [fmtMoney(Number(value)), "Rentabilidad"]}
                     />
-                    <Bar dataKey="rentabilidad" radius={[6, 6, 0, 0]} maxBarSize={64}>
+                    <Bar dataKey="rentabilidad" radius={[6, 6, 0, 0]} maxBarSize={64} animationDuration={600}>
                       {data.rentabilidadProyectos.map((entry, index) => (
                         <Cell
                           key={`bar-${index}`}
-                          fill={Number(entry.rentabilidad) >= 0 ? "hsl(var(--primary))" : "hsl(var(--destructive))"}
+                          fill={
+                            Number(entry.rentabilidad) >= 0
+                              ? BAR_COLORS[index % BAR_COLORS.length]
+                              : "hsl(var(--destructive))"
+                          }
                         />
                       ))}
                     </Bar>
@@ -381,9 +426,14 @@ const Dashboard = () => {
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>Distribución de empleados</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">Personal asignado por proyecto</p>
+            <CardHeader className="flex-row items-center justify-between space-y-0">
+              <div>
+                <CardTitle>Distribución de empleados</CardTitle>
+                <p className="mt-1 text-sm text-muted-foreground">Personal asignado por proyecto</p>
+              </div>
+              <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-md shadow-violet-500/30 sm:flex">
+                <Users className="h-4 w-4" />
+              </span>
             </CardHeader>
             <CardContent>
               {data.distribucionEmpleados.length === 0 ? (
@@ -413,6 +463,7 @@ const Dashboard = () => {
                           paddingAngle={3}
                           dataKey="value"
                           strokeWidth={0}
+                          animationDuration={600}
                         >
                           {data.distribucionEmpleados.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -446,9 +497,14 @@ const Dashboard = () => {
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Flujo de caja · últimos 6 meses</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">Comparativo de ingresos y costos por mes</p>
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div>
+              <CardTitle>Flujo de caja · últimos 6 meses</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">Comparativo de ingresos y costos por mes</p>
+            </div>
+            <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30 sm:flex">
+              <DollarSign className="h-4 w-4" />
+            </span>
           </CardHeader>
           <CardContent>
             {data.flujoCaja.length === 0 ? (
@@ -460,7 +516,17 @@ const Dashboard = () => {
               />
             ) : (
               <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={data.flujoCaja} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                <AreaChart data={data.flujoCaja} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="fillIngresos" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--chart-3))" stopOpacity={0.38} />
+                      <stop offset="95%" stopColor="hsl(var(--chart-3))" stopOpacity={0.02} />
+                    </linearGradient>
+                    <linearGradient id="fillCostos" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.32} />
+                      <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
                   <XAxis
                     dataKey="mes"
@@ -484,9 +550,27 @@ const Dashboard = () => {
                     wrapperStyle={{ fontSize: 12, paddingTop: 8 }}
                     formatter={(value) => (value === "ingresos" ? "Ingresos" : "Costos")}
                   />
-                  <Line type="monotone" dataKey="ingresos" stroke="hsl(var(--success))" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
-                  <Line type="monotone" dataKey="costos" stroke="hsl(var(--destructive))" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
-                </LineChart>
+                  <Area
+                    type="monotone"
+                    dataKey="ingresos"
+                    stroke="hsl(var(--chart-3))"
+                    strokeWidth={2.5}
+                    fill="url(#fillIngresos)"
+                    dot={false}
+                    activeDot={{ r: 4 }}
+                    animationDuration={600}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="costos"
+                    stroke="hsl(var(--chart-2))"
+                    strokeWidth={2.5}
+                    fill="url(#fillCostos)"
+                    dot={false}
+                    activeDot={{ r: 4 }}
+                    animationDuration={600}
+                  />
+                </AreaChart>
               </ResponsiveContainer>
             )}
           </CardContent>

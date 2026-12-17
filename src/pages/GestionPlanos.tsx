@@ -241,6 +241,7 @@ const GestionPlanos = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="indigo"
           icon={FileText}
           eyebrow="Operación de obra"
           title="Gestión de Planos"

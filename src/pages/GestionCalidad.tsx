@@ -331,6 +331,7 @@ const GestionCalidad = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="emerald"
           icon={CheckCircle}
           eyebrow="Operación de obra"
           title="Control de Calidad en Obra"
@@ -362,7 +363,7 @@ const GestionCalidad = () => {
           }
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <KpiCard label="Total aprobadas" value={totalAprobadas} hint="Inspecciones sin observaciones" icon={CheckCircle} tone="success" valueClassName="text-success" />
           <KpiCard label="Observaciones / rechazos" value={resultadosCriticos} hint="Requieren corrección" icon={AlertTriangle} tone="destructive" valueClassName="text-destructive" />
         </div>

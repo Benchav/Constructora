@@ -92,14 +92,15 @@ const InventarioTotal = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="cyan"
           icon={Package}
           eyebrow="Finanzas y recursos"
           title="Inventario Total de la Empresa"
           description="Vista consolidada del inventario en todos los proyectos."
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <KpiCard label="Total de items" value={totalItems} hint="Registros en inventario" icon={Layers} tone="primary" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          <KpiCard label="Total de items" value={totalItems} hint="Registros en inventario" icon={Layers} tone="cyan" />
           <KpiCard
             label="Items críticos"
             value={itemsCriticos}
@@ -108,7 +109,7 @@ const InventarioTotal = () => {
             tone="destructive"
             valueClassName={itemsCriticos > 0 ? "text-destructive" : undefined}
           />
-          <KpiCard label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="warning" />
+          <KpiCard label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="violet" />
         </div>
 
         <Card>

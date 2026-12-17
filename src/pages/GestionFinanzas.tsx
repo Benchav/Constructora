@@ -319,6 +319,7 @@ const GestionFinanzas = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="emerald"
           icon={Wallet}
           eyebrow="Finanzas y recursos"
           title="Gestión Financiera"
@@ -350,7 +351,7 @@ const GestionFinanzas = () => {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           <KpiCard
             label="Total ingresos"
             value={`$${totalIngresos.toLocaleString()}`}
@@ -372,7 +373,7 @@ const GestionFinanzas = () => {
             value={`$${(totalIngresos - totalCostos).toLocaleString()}`}
             hint="Ingresos menos costos"
             icon={Wallet}
-            tone={totalIngresos - totalCostos >= 0 ? "primary" : "destructive"}
+            tone={totalIngresos - totalCostos >= 0 ? "violet" : "destructive"}
             valueClassName={totalIngresos - totalCostos >= 0 ? "text-success" : "text-destructive"}
           />
         </div>

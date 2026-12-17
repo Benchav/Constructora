@@ -335,6 +335,7 @@ const GestionSeguridad = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="rose"
           icon={ShieldAlert}
           eyebrow="Operación de obra"
           title="Gestión de Seguridad Ocupacional"
@@ -366,9 +367,9 @@ const GestionSeguridad = () => {
           }
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <KpiCard label="Total accidentes" value={accidentesCount} hint="Eventos registrados" icon={AlertTriangle} tone="destructive" valueClassName="text-destructive" />
-          <KpiCard label="Inspecciones registradas" value={inspeccionesCount} hint="Controles de seguridad" icon={ClipboardList} tone="primary" />
+          <KpiCard label="Inspecciones registradas" value={inspeccionesCount} hint="Controles de seguridad" icon={ClipboardList} tone="cyan" />
         </div>
 
         <Card>

@@ -357,6 +357,7 @@ const GestionCompras = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="amber"
           icon={Truck}
           eyebrow="Finanzas y recursos"
           title="Gestión de Órdenes de Compra"
@@ -388,9 +389,9 @@ const GestionCompras = () => {
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <KpiCard label="OC pendientes / emitidas" value={ocPendientes} hint="En proceso de emisión" icon={Truck} tone="warning" />
-          <KpiCard label="Monto total adquisiciones" value={`$${montoTotalEmitido.toLocaleString()}`} hint="Órdenes emitidas" icon={Wallet} tone="primary" />
+          <KpiCard label="Monto total adquisiciones" value={`$${montoTotalEmitido.toLocaleString()}`} hint="Órdenes emitidas" icon={Wallet} tone="cyan" />
         </div>
 
         <Card>

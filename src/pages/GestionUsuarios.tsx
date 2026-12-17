@@ -212,6 +212,7 @@ const handleUpdate = async () => {
     <DashboardLayout>
       <div className="space-y-6">
         <PageHeader
+          accent="rose"
           icon={UserCog}
           eyebrow="Administración"
           title="Gestión de Usuarios"
