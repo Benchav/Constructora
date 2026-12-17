@@ -1,6 +1,9 @@
 // src/pages/GestionPlanos.tsx
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Plano, Proyecto } from '@/data/models'; // Importar ambos modelos
 import apiClient from '@/lib/api'; // Importar API Client
-import { Plus, Pencil, Trash2, Search, FileText } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, FileText, CalendarDays } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
@@ -237,14 +240,15 @@ const GestionPlanos = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Planos</h1>
-            <p className="text-muted-foreground">Administre la documentación técnica de proyectos</p>
-          </div>
+        <PageHeader
+          icon={FileText}
+          eyebrow="Operación de obra"
+          title="Gestión de Planos"
+          description="Administra la documentación técnica de los proyectos."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Plano
               </Button>
@@ -260,74 +264,75 @@ const GestionPlanos = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          }
+        />
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-baseline gap-2">
+            <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Biblioteca de planos</h2>
+            <span className="text-sm text-muted-foreground">{filteredPlanos.length} documentos</span>
+          </div>
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
+            <Input
+              placeholder="Buscar por nombre o categoría…"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+              aria-label="Buscar planos"
+            />
+          </div>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Biblioteca de Planos</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Buscar por nombre o categoría..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-          </CardHeader>
-          <CardContent>
-            {loading ? (
-              <p className="text-muted-foreground">Cargando planos...</p>
-            ) : filteredPlanos.length === 0 ? (
-                <p className="text-muted-foreground">No se encontraron planos.</p>
-            ) : (
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {filteredPlanos.map((plano) => (
-                  <Card key={plano.id} className="hover:shadow-md transition-shadow">
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-3">
-                        <div className="p-2 bg-primary/10 rounded">
-                          <FileText className="h-6 w-6 text-primary" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-sm truncate" title={plano.nombre}>{plano.nombre}</h3>
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {/* Usar 'proyectos' de la API */}
-                            {proyectos.find(p => p.id === plano.proyectoId)?.nombre ?? "N/A"}
-                          </p>
-                          <div className="flex items-center gap-2 mt-2">
-                            <Badge variant="outline">{plano.categoria}</Badge>
-                            <span className="text-xs text-muted-foreground">
-                              {plano.fecha ? new Date(plano.fecha).toLocaleDateString('es-ES') : "N/A"}
-                            </span>
-                          </div>
-                          <div className="flex gap-2 mt-3">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => handleEdit(plano)}
-                              className="flex-1"
-                            >
-                              <Pencil className="h-3 w-3 mr-1" />
-                              Editar
-                            </Button>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => openDeleteDialog(plano.id)}
-                            >
-                              <Trash2 className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        {loading ? (
+          <LoadingState variant="list" label="Cargando planos…" />
+        ) : filteredPlanos.length === 0 ? (
+          <EmptyState icon={FileText} title="Sin planos" description={searchTerm ? "No hay planos que coincidan con tu búsqueda." : "Registra el primer plano o documento técnico del proyecto."} />
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {filteredPlanos.map((plano) => (
+              <Card key={plano.id} className="card-hover">
+                <CardContent className="flex flex-col gap-4 p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <FileText className="h-5 w-5" />
+                    </span>
+                    <Badge variant="outline">{plano.categoria}</Badge>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate font-display text-sm font-semibold text-foreground" title={plano.nombre}>
+                      {plano.nombre}
+                    </h3>
+                    <p className="mt-1 truncate text-xs text-muted-foreground">
+                      {proyectos.find(p => p.id === plano.proyectoId)?.nombre ?? "N/A"}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3">
+                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      {plano.fecha ? new Date(plano.fecha).toLocaleDateString('es-ES') : "N/A"}
+                    </span>
+                    <div className="flex gap-1.5">
+                      <Button variant="outline" size="sm" className="h-9 gap-1" onClick={() => handleEdit(plano)} aria-label={`Editar ${plano.nombre}`}>
+                        <Pencil className="h-3.5 w-3.5" />
+                        Editar
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-9 w-9 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => openDeleteDialog(plano.id)}
+                        aria-label={`Eliminar ${plano.nombre}`}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
 
         {/* --- Diálogos --- */}
 

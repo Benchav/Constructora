@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,7 +27,7 @@ import {
 import { ReporteDiario, Proyecto } from '@/data/models'; 
 import apiClient from '@/lib/api'; 
 import { useAuth } from '@/hooks/useAuth'; 
-import { Plus, FileText, Calendar, User, Pencil, Trash2 } from 'lucide-react'; 
+import { Plus, FileText, Calendar, User, Pencil, Trash2, ClipboardList } from 'lucide-react'; 
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
@@ -295,14 +298,15 @@ const GestionReportes = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Reportes Diarios de Obra</h1>
-            <p className="text-muted-foreground">Registre el avance y actividades del día</p>
-          </div>
+        <PageHeader
+          icon={ClipboardList}
+          eyebrow="Operación de obra"
+          title="Reportes Diarios de Obra"
+          description="Registra el avance y las actividades del día."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Reporte
               </Button>
@@ -324,63 +328,64 @@ const GestionReportes = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* --- Lista de Reportes --- */}
         {loading ? (
-          <p>Cargando reportes...</p>
+          <LoadingState variant="list" label="Cargando reportes…" />
         ) : filteredReportes.length === 0 ? (
-          <Card>
-            <CardContent className="flex flex-col items-center justify-center py-12">
-              <FileText className="h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No hay reportes registrados</h3>
-              <p className="text-muted-foreground mb-4">Cree su primer reporte diario</p>
+          <EmptyState
+            icon={FileText}
+            title="No hay reportes registrados"
+            description="Documenta el avance diario de la obra para mantener un historial claro."
+            action={
               <Button onClick={() => handleCreateOpenChange(true)}>
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4" />
                 Crear Reporte
               </Button>
-            </CardContent>
-          </Card>
+            }
+          />
         ) : (
-          <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             {filteredReportes.map((reporte) => (
-              <Card key={reporte.id} className="flex flex-col">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <CardTitle className="text-xl">
-                      {getProjectName(reporte.proyectoId)}
-                    </CardTitle>
-                    {/* <Badge variant="secondary">ID: {reporte.id}</Badge> */}
-                    <div className="flex gap-2">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        onClick={() => handleEdit(reporte)}
-                      >
+              <Card key={reporte.id} className="card-hover flex flex-col">
+                <CardHeader className="pb-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-primary/80">Reporte diario</p>
+                      <CardTitle className="mt-1 truncate text-lg">{getProjectName(reporte.proyectoId)}</CardTitle>
+                    </div>
+                    <div className="flex shrink-0 gap-2">
+                      <Button variant="outline" size="icon" onClick={() => handleEdit(reporte)} title="Editar reporte" aria-label="Editar reporte">
                         <Pencil className="h-4 w-4" />
                       </Button>
                       <Button
-                        variant="destructive"
+                        variant="outline"
                         size="icon"
+                        className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                         onClick={() => openDeleteDialog(reporte.id)}
+                        title="Eliminar reporte"
+                        aria-label="Eliminar reporte"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      <span>{reporte.fecha ? new Date(reporte.fecha).toLocaleDateString('es-ES') : "N/A"}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <User className="h-4 w-4" />
-                      <span>{reporte.creadoPor}</span>
-                    </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1">
+                      <Calendar className="h-3.5 w-3.5" />
+                      {reporte.fecha ? new Date(reporte.fecha).toLocaleDateString('es-ES') : "N/A"}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1">
+                      <User className="h-3.5 w-3.5" />
+                      {reporte.creadoPor}
+                    </span>
                   </div>
                 </CardHeader>
                 <CardContent className="flex-1">
-                  <p className="text-sm text-foreground whitespace-pre-wrap">{reporte.resumen}</p>
+                  <p className="whitespace-pre-wrap rounded-xl border border-border/60 bg-muted/30 p-4 text-sm leading-relaxed text-foreground">
+                    {reporte.resumen}
+                  </p>
                 </CardContent>
               </Card>
             ))}
