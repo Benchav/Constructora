@@ -1,6 +1,10 @@
 // src/pages/GestionCompras.tsx
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,7 +36,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { OrdenCompra, Proyecto } from '@/data/models'; // Importar ambos modelos
 import apiClient from '@/lib/api'; // Importar API Client
-import { Plus, Pencil, Trash2, Search, Truck } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, Truck, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
@@ -352,14 +356,15 @@ const GestionCompras = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Órdenes de Compra</h1>
-            <p className="text-muted-foreground">Administre el flujo de adquisición de materiales</p>
-          </div>
+        <PageHeader
+          icon={Truck}
+          eyebrow="Finanzas y recursos"
+          title="Gestión de Órdenes de Compra"
+          description="Administra el flujo de adquisición de materiales."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva OC
               </Button>
@@ -380,47 +385,36 @@ const GestionCompras = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* KPIs */}
         <div className="grid gap-4 md:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Truck className="h-4 w-4 text-primary" />
-                OC Pendientes/Emitidas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-warning">{ocPendientes}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Monto Total Adquisiciones</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-foreground">${montoTotalEmitido.toLocaleString()}</p>
-            </CardContent>
-          </Card>
+          <KpiCard label="OC pendientes / emitidas" value={ocPendientes} hint="En proceso de emisión" icon={Truck} tone="warning" />
+          <KpiCard label="Monto total adquisiciones" value={`$${montoTotalEmitido.toLocaleString()}`} hint="Órdenes emitidas" icon={Wallet} tone="primary" />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Listado de Órdenes de Compra</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Listado de órdenes de compra</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredOC.length} órdenes registradas</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
-                placeholder="Buscar por proveedor o items..."
+                placeholder="Buscar por proveedor o items…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
+                aria-label="Buscar órdenes de compra"
               />
             </div>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando órdenes de compra...</p>
+              <LoadingState variant="table" label="Cargando órdenes de compra…" />
+            ) : filteredOC.length === 0 ? (
+              <EmptyState icon={Truck} title="Sin órdenes de compra" description={searchTerm ? "No hay órdenes que coincidan con tu búsqueda." : "Registra la primera orden de compra para abastecer tus obras."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -443,23 +437,15 @@ const GestionCompras = () => {
                         <TableCell>{getProjectName(oc.proyectoId)}</TableCell>
                         <TableCell>{oc.proveedor}</TableCell>
                         <TableCell className="max-w-xs truncate" title={oc.items}>{oc.items}</TableCell>
-                        <TableCell>{oc.fechaPedido ? new Date(oc.fechaPedido).toLocaleDateString('es-ES') : "N/A"}</TableCell>
-                        <TableCell className="text-right font-bold">${(Number(oc.montoTotal) || 0).toLocaleString()}</TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">{oc.fechaPedido ? new Date(oc.fechaPedido).toLocaleDateString('es-ES') : "N/A"}</TableCell>
+                        <TableCell className="tabular whitespace-nowrap text-right font-bold">${(Number(oc.montoTotal) || 0).toLocaleString()}</TableCell>
                         <TableCell>{renderStatusBadge(oc.estado)}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              onClick={() => handleEdit(oc)}
-                            >
+                            <Button variant="outline" size="icon" onClick={() => handleEdit(oc)} title="Editar orden" aria-label="Editar orden">
                               <Pencil className="h-4 w-4" />
                             </Button>
-                            <Button
-                              variant="destructive"
-                              size="icon"
-                              onClick={() => openDeleteDialog(oc.id)}
-                            >
+                            <Button variant="outline" size="icon" className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive" onClick={() => openDeleteDialog(oc.id)} title="Eliminar orden" aria-label="Eliminar orden">
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           </div>

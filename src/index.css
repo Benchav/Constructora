@@ -2,113 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Design system de ConstructERP.
+   Todos los colores se definen en HSL para poder componerlos con opacidad. */
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 215 25% 15%;
+    --background: 216 33% 97%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 215 85% 35%;
-    --primary-foreground: 0 0% 98%;
+    /* Azul marino de marca */
+    --primary: 219 76% 32%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 30% 92%;
-    --secondary-foreground: 215 25% 15%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 14%;
 
-    --muted: 210 30% 94%;
-    --muted-foreground: 215 15% 45%;
+    --muted: 214 32% 95%;
+    --muted-foreground: 217 16% 44%;
 
-    --accent: 30 95% 55%;
-    --accent-foreground: 0 0% 98%;
+    /* Superficie de hover/activo de shadcn (gris, no color de marca) */
+    --accent: 214 32% 94%;
+    --accent-foreground: 222 47% 14%;
 
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 88%;
-    --input: 214 25% 88%;
-    --ring: 215 85% 35%;
+    --border: 216 24% 88%;
+    --input: 216 24% 85%;
+    --ring: 219 76% 32%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --success: 145 65% 45%;
-    --success-foreground: 0 0% 98%;
+    --success: 158 64% 34%;
+    --success-foreground: 0 0% 100%;
 
-    --warning: 40 95% 50%;
-    --warning-foreground: 0 0% 98%;
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
 
-    --sidebar-background: 215 30% 96%;
-    --sidebar-foreground: 215 25% 20%;
-    --sidebar-primary: 215 85% 35%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 210 30% 92%;
-    --sidebar-accent-foreground: 215 25% 15%;
-    --sidebar-border: 214 25% 88%;
-    --sidebar-ring: 215 85% 35%;
+    /* Tokens de marca para superficies oscuras */
+    --brand: 213 94% 74%;
+    --brand-accent: 36 96% 58%;
 
-    --chart-1: 215 85% 35%;
-    --chart-2: 30 95% 55%;
-    --chart-3: 145 65% 45%;
-    --chart-4: 40 95% 50%;
-    --chart-5: 280 65% 55%;
+    --sidebar-background: 219 47% 12%;
+    --sidebar-foreground: 213 30% 86%;
+    --sidebar-primary: 36 96% 58%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 218 38% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 218 32% 20%;
+    --sidebar-ring: 36 96% 58%;
+
+    --chart-1: 219 76% 42%;
+    --chart-2: 32 95% 52%;
+    --chart-3: 158 64% 38%;
+    --chart-4: 262 60% 58%;
+    --chart-5: 199 80% 46%;
   }
 
   .dark {
-    --background: 215 30% 8%;
-    --foreground: 210 20% 95%;
+    --background: 222 40% 8%;
+    --foreground: 213 30% 95%;
 
-    --card: 215 25% 12%;
-    --card-foreground: 210 20% 95%;
+    --card: 222 36% 11%;
+    --card-foreground: 213 30% 95%;
 
-    --popover: 215 25% 12%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 222 36% 11%;
+    --popover-foreground: 213 30% 95%;
 
-    --primary: 215 85% 50%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 213 84% 60%;
+    --primary-foreground: 222 47% 8%;
 
-    --secondary: 215 25% 18%;
-    --secondary-foreground: 210 20% 95%;
+    --secondary: 220 30% 17%;
+    --secondary-foreground: 213 30% 95%;
 
-    --muted: 215 25% 16%;
-    --muted-foreground: 215 15% 60%;
+    --muted: 220 30% 16%;
+    --muted-foreground: 215 16% 65%;
 
-    --accent: 30 95% 55%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 220 30% 18%;
+    --accent-foreground: 213 30% 95%;
 
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 215 20% 20%;
-    --input: 215 20% 20%;
-    --ring: 215 85% 50%;
+    --border: 220 26% 20%;
+    --input: 220 26% 22%;
+    --ring: 213 84% 60%;
 
-    --success: 145 65% 45%;
-    --success-foreground: 0 0% 98%;
+    --success: 158 60% 44%;
+    --success-foreground: 0 0% 100%;
 
-    --warning: 40 95% 50%;
-    --warning-foreground: 0 0% 98%;
+    --warning: 32 95% 54%;
+    --warning-foreground: 222 47% 8%;
 
-    --sidebar-background: 215 25% 10%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-primary: 215 85% 50%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 215 25% 16%;
-    --sidebar-accent-foreground: 210 20% 95%;
-    --sidebar-border: 215 20% 18%;
-    --sidebar-ring: 215 85% 50%;
+    --brand: 213 94% 76%;
+    --brand-accent: 36 96% 62%;
 
-    --chart-1: 215 85% 50%;
-    --chart-2: 30 95% 60%;
-    --chart-3: 145 65% 50%;
-    --chart-4: 40 95% 55%;
-    --chart-5: 280 65% 60%;
+    --sidebar-background: 222 42% 8%;
+    --sidebar-foreground: 213 30% 86%;
+    --sidebar-primary: 36 96% 58%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 220 32% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 26% 16%;
+    --sidebar-ring: 36 96% 58%;
+
+    --chart-1: 213 84% 62%;
+    --chart-2: 32 95% 58%;
+    --chart-3: 158 60% 48%;
+    --chart-4: 262 60% 66%;
+    --chart-5: 199 80% 56%;
   }
 }
 
@@ -117,7 +125,145 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.16);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Patrón de plano técnico para paneles oscuros */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(hsl(var(--brand) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--brand) / 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-sidebar-panel {
+    background:
+      radial-gradient(120% 80% at 0% 0%, hsl(219 76% 28% / 0.55) 0%, transparent 60%),
+      linear-gradient(180deg, hsl(var(--sidebar-background)) 0%, hsl(222 47% 9%) 100%);
+  }
+
+  .page-enter {
+    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card-hover;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(0 0% 100% / 0.16) transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 100% / 0.14);
+    border-radius: 999px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .page-enter {
+    animation: none !important;
   }
 }

@@ -2,6 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -269,14 +273,15 @@ const GestionLicitaciones = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Licitaciones</h1>
-            <p className="text-muted-foreground">Seguimiento de licitaciones y propuestas comerciales</p>
-          </div>
+        <PageHeader
+          icon={Briefcase}
+          eyebrow="Comercial"
+          title="Gestión de Licitaciones"
+          description="Seguimiento de licitaciones y propuestas comerciales."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva Licitación
               </Button>
@@ -296,61 +301,37 @@ const GestionLicitaciones = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* KPIs Licitaciones */}
         <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-success" />
-                Ganadas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-success">{ganadas}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Briefcase className="h-4 w-4 text-primary" />
-                Presentadas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-primary">{presentadas}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Clock className="h-4 w-4 text-warning" />
-                En Preparación
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-warning">{enPreparacion}</p>
-            </CardContent>
-          </Card>
+          <KpiCard label="Ganadas" value={ganadas} hint="Licitaciones adjudicadas" icon={Trophy} tone="success" valueClassName="text-success" />
+          <KpiCard label="Presentadas" value={presentadas} hint="Propuestas en evaluación" icon={Briefcase} tone="primary" />
+          <KpiCard label="En preparación" value={enPreparacion} hint="Borradores en curso" icon={Clock} tone="warning" valueClassName="text-warning" />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Lista de Licitaciones</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Lista de licitaciones</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredLicitaciones.length} licitaciones registradas</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
-                placeholder="Buscar licitación..."
+                placeholder="Buscar licitación…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
+                aria-label="Buscar licitaciones"
               />
             </div>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando licitaciones...</p>
+              <LoadingState variant="table" label="Cargando licitaciones…" />
+            ) : filteredLicitaciones.length === 0 ? (
+              <EmptyState icon={Briefcase} title="Sin licitaciones" description={searchTerm ? "No hay licitaciones que coincidan con tu búsqueda." : "Registra la primera licitación para dar seguimiento a tus propuestas."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -369,37 +350,36 @@ const GestionLicitaciones = () => {
                         <TableCell className="font-medium">{licitacion.nombre}</TableCell>
                         <TableCell>
                           <Badge
-                            variant={
-                              licitacion.estado === 'Ganada' ? 'default' :
-                              licitacion.estado === 'Presentada' ? 'secondary' :
-                              licitacion.estado === 'Perdida' ? 'destructive' :
-                              'outline'
-                            }
+                            variant="outline"
                             className={
-                              licitacion.estado === 'Ganada' ? 'bg-success hover:bg-success/80' :
-                              licitacion.estado === 'Presentada' ? 'bg-primary text-primary-foreground hover:bg-primary/80' :
-                              licitacion.estado === 'En Preparacion' ? 'bg-warning text-warning-foreground hover:bg-warning/80' :
-                              ''
+                              licitacion.estado === 'Ganada'
+                                ? 'border-success/30 bg-success/10 text-success'
+                                : licitacion.estado === 'Presentada'
+                                  ? 'border-primary/30 bg-primary/10 text-primary'
+                                  : licitacion.estado === 'Perdida'
+                                    ? 'border-destructive/30 bg-destructive/10 text-destructive'
+                                    : licitacion.estado === 'En Preparacion'
+                                      ? 'border-warning/30 bg-warning/10 text-warning'
+                                      : ''
                             }
                           >
                             {licitacion.estado}
                           </Badge>
                         </TableCell>
-                        <TableCell className="font-bold">${(Number(licitacion.monto) || 0).toLocaleString()}</TableCell>
-                        <TableCell>{licitacion.fechaLimite ? new Date(licitacion.fechaLimite).toLocaleDateString('es-ES') : '-'}</TableCell>
+                        <TableCell className="tabular whitespace-nowrap font-bold">${(Number(licitacion.monto) || 0).toLocaleString()}</TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">{licitacion.fechaLimite ? new Date(licitacion.fechaLimite).toLocaleDateString('es-ES') : '-'}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              onClick={() => handleEdit(licitacion)}
-                            >
+                            <Button variant="outline" size="icon" onClick={() => handleEdit(licitacion)} title="Editar licitación" aria-label="Editar licitación">
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <Button
-                              variant="destructive"
+                              variant="outline"
                               size="icon"
+                              className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                               onClick={() => openDeleteDialog(licitacion.id)}
+                              title="Eliminar licitación"
+                              aria-label="Eliminar licitación"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

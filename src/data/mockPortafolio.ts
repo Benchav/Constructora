@@ -40,7 +40,7 @@ export const mockPortafolioData: PortafolioItem[] = [
     ubicacion: "Rivas, Nicaragua",
     fechaCompletado: "2022-05-01",
     descripcion:
-      "Puente atirantado de 300 metros de longitud, vital para la conexión regional y diseñado para resistir alta actividad sísmica.",
+      "Puente en arco de 300 metros de longitud, vital para la conexión regional y diseñado para resistir alta actividad sísmica.",
     imageUrl:
       "https://acerostorices.com/wp-content/uploads/2023/11/puente-de-vigas-de-acero-en-arco.jpg",
        modelo3dUrl: "https://sketchfab.com/models/9e44eaf7a8cb4e7db1fd52aa1c34c754/embed",

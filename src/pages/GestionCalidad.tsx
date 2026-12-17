@@ -2,6 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -326,14 +330,15 @@ const GestionCalidad = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Control de Calidad en Obra</h1>
-            <p className="text-muted-foreground">Registro y seguimiento de inspecciones de fases constructivas</p>
-          </div>
+        <PageHeader
+          icon={CheckCircle}
+          eyebrow="Operación de obra"
+          title="Control de Calidad en Obra"
+          description="Registro y seguimiento de inspecciones de fases constructivas."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nueva Inspección
               </Button>
@@ -354,50 +359,36 @@ const GestionCalidad = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* KPIs */}
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-success" />
-                Total Aprobadas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-success">{totalAprobadas}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-destructive" />
-                Observaciones/Rechazos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-destructive">{resultadosCriticos}</p>
-            </CardContent>
-          </Card>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <KpiCard label="Total aprobadas" value={totalAprobadas} hint="Inspecciones sin observaciones" icon={CheckCircle} tone="success" valueClassName="text-success" />
+          <KpiCard label="Observaciones / rechazos" value={resultadosCriticos} hint="Requieren corrección" icon={AlertTriangle} tone="destructive" valueClassName="text-destructive" />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Historial de Inspecciones</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Historial de inspecciones</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredInspecciones.length} inspecciones registradas</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
-                placeholder="Buscar por fase o proyecto..."
+                placeholder="Buscar por fase o proyecto…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
+                aria-label="Buscar inspecciones"
               />
             </div>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando inspecciones...</p>
+              <LoadingState variant="table" label="Cargando inspecciones…" />
+            ) : filteredInspecciones.length === 0 ? (
+              <EmptyState icon={CheckCircle} title="Sin inspecciones" description={searchTerm ? "No hay inspecciones que coincidan con tu búsqueda." : "Registra la primera inspección de calidad de la obra."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -414,24 +405,23 @@ const GestionCalidad = () => {
                   <TableBody>
                     {filteredInspecciones.map((i) => (
                       <TableRow key={i.id}>
-                        <TableCell>{i.fecha ? new Date(i.fecha).toLocaleDateString('es-ES') : "N/A"}</TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">{i.fecha ? new Date(i.fecha).toLocaleDateString('es-ES') : "N/A"}</TableCell>
                         <TableCell>{getProjectName(i.proyectoId)}</TableCell>
                         <TableCell className="font-medium">{i.fase}</TableCell>
                         <TableCell>{renderResultadoBadge(i.resultado)}</TableCell>
                         <TableCell className="text-sm text-muted-foreground max-w-xs truncate" title={i.observaciones}>{i.observaciones}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              onClick={() => handleEdit(i)}
-                            >
+                            <Button variant="outline" size="icon" onClick={() => handleEdit(i)} title="Editar inspección" aria-label="Editar inspección">
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <Button
-                              variant="destructive"
+                              variant="outline"
                               size="icon"
+                              className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                               onClick={() => openDeleteDialog(i.id)}
+                              title="Eliminar inspección"
+                              aria-label="Eliminar inspección"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

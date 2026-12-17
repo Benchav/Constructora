@@ -1,62 +1,70 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { mockPortafolioData } from "@/data/mockPortafolio"; 
-import { Calendar } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Card, CardContent } from "@/components/ui/card";
+import { mockPortafolioData } from "@/data/mockPortafolio";
+import { Box, Calendar, MapPin, Trophy } from "lucide-react";
 
 const Portafolio = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">
-            Portafolio de Proyectos
-          </h1>
-          <p className="text-muted-foreground">
-            Nuestros Proyectos finalizados con su foto y modelación 3D
-          </p>
-        </div>
+        <PageHeader
+          icon={Trophy}
+          eyebrow="Dirección"
+          title="Portafolio de Proyectos"
+          description="Obras finalizadas con su recorrido 3D interactivo."
+        />
 
-        <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-          {mockPortafolioData.map((proyecto) => (
-            <Card key={proyecto.id} className="overflow-hidden flex flex-col">
-              <img
-                src={proyecto.imageUrl}
-                alt={proyecto.nombre}
-                className="w-full h-48 object-cover"
-              />
-              <CardHeader>
-                <CardTitle>{proyecto.nombre}</CardTitle>
-                <CardDescription className="flex items-center gap-2 pt-1">
-                  <Calendar className="h-4 w-4" />
-                  Completado: {new Date(proyecto.fechaCompletado).toLocaleDateString('es-ES', { year: 'numeric', month: 'long' })}
-                </CardDescription>
-                <Badge variant="secondary" className="w-fit">{proyecto.ubicacion}</Badge>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col gap-4">
-                <p className="text-sm text-muted-foreground flex-1">
-                  {proyecto.descripcion}
-                </p>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {[...mockPortafolioData]
+            .sort((a, b) => new Date(b.fechaCompletado).getTime() - new Date(a.fechaCompletado).getTime())
+            .map((proyecto) => (
+            <Card key={proyecto.id} className="card-hover group flex flex-col overflow-hidden">
+              <div className="relative h-52 overflow-hidden">
+                <img
+                  src={proyecto.imageUrl}
+                  alt={proyecto.nombre}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
+                {proyecto.modelo3dUrl && (
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-slate-950/75 px-2.5 py-1 text-[11px] font-semibold text-white ring-1 ring-white/20 backdrop-blur">
+                    <Box className="h-3.5 w-3.5 text-primary" />
+                    Modelo 3D
+                  </span>
+                )}
+                <div className="absolute inset-x-4 bottom-3">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-white/80">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {proyecto.ubicacion}
+                  </p>
+                  <h2 className="mt-0.5 font-display text-xl font-bold tracking-tight text-white">{proyecto.nombre}</h2>
+                </div>
+              </div>
 
-                {/* Renderizado condicional del modelo 3D */}
+              <CardContent className="flex flex-1 flex-col gap-4 p-5">
+                <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{proyecto.descripcion}</p>
+
+                <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Completado en{" "}
+                  {new Date(proyecto.fechaCompletado).toLocaleDateString("es-ES", { year: "numeric", month: "long" })}
+                </div>
+
                 {proyecto.modelo3dUrl && (
                   <div>
-                    <h4 className="font-semibold text-sm mb-2">Modelo 3D Interactivo</h4>
-                    <div className="aspect-video w-full overflow-hidden rounded-md border">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Recorrido 3D interactivo
+                    </p>
+                    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border/70 bg-muted">
                       <iframe
-                        title={proyecto.nombre}
+                        title={`Modelo 3D de ${proyecto.nombre}`}
                         src={proyecto.modelo3dUrl}
-                        className="w-full h-full"
-                        frameBorder="0"
+                        className="h-full w-full"
                         allow="autoplay; fullscreen; vr"
                         allowFullScreen
-                      ></iframe>
+                      />
                     </div>
                   </div>
                 )}

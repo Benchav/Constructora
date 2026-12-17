@@ -1,108 +1,92 @@
-import { NavLink } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
-import { 
-  LayoutDashboard, 
-  Building2, 
-  DollarSign, 
-  Users, 
-  Package, 
-  FileText, 
-  Briefcase,
-  HardHat,
-  ClipboardList,
-  FileStack,
-  ShoppingCart,
-  UserCog,
-  Truck,
-  Shield,
-  CheckCircle,
-  Trophy,
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { NavLink } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { cn } from "@/lib/utils";
+import { getVisibleNavGroups } from "./nav-items";
+import { BrandMark, BrandWordmark } from "./BrandMark";
 
-
-const normalize = (text?: string) =>
-  (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-
-interface NavItem {
-  label: string;
-  path: string;
-  icon: React.ElementType;
-  roles: string[];
+interface DynamicSidebarProps {
+  onNavigate?: () => void;
 }
 
-const navItems: NavItem[] = [
-  { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, roles: ['CEO', 'Gerente General', 'Director de Proyectos', 'Director Finanzas', 'Director Comercial', 'Jefe Oficina Tecnica'] },
-  { label: 'Todos los Proyectos', path: '/proyectos', icon: Building2, roles: ['CEO', 'Gerente General', 'Director de Proyectos'] },
-  { label: 'Portafolio', path: '/portafolio', icon: Trophy, roles: ['CEO', 'Gerente General'] },
-  { label: 'Mi Proyecto', path: '/mi-proyecto', icon: HardHat, roles: ['Jefe de Obra', 'Maestro de Obra'] },
-  { label: 'Finanzas', path: '/finanzas', icon: DollarSign, roles: ['CEO', 'Gerente General', 'Director Finanzas', 'Asistente Administrativo'] },
-  { label: 'Órdenes de Compra', path: '/compras', icon: Truck, roles: ['CEO', 'Gerente General', 'Jefe de Logística'] },
-  { label: 'Inventario Total', path: '/inventario-total', icon: Package, roles: ['CEO', 'Gerente General', 'Director de Proyectos', 'Jefe de Logística'] },
-  { label: 'Inventario Mi Obra', path: '/inventario', icon: ShoppingCart, roles: ['Jefe de Obra', 'Bodeguero'] },
-  { label: 'Reportes Diarios', path: '/reportes', icon: ClipboardList, roles: ['Jefe de Obra', 'Maestro de Obra'] },
-  { label: 'Planos y Docs', path: '/planos', icon: FileText, roles: ['CEO', 'Gerente General', 'Director de Proyectos', 'Jefe Oficina Tecnica', 'Jefe de Obra', 'Maestro de Obra', 'Albañil', 'Operador de Maquinaria'] },
-  { label: 'Control de Calidad', path: '/calidad', icon: CheckCircle, roles: ['Director de Proyectos', 'Jefe Oficina Tecnica', 'Jefe de Obra'] },
-  { label: 'Seguridad y EPP', path: '/seguridad', icon: Shield, roles: ['Director de Proyectos', 'Jefe de Obra', 'Maestro de Obra'] },
-  { label: 'Licitaciones', path: '/licitaciones', icon: Briefcase, roles: ['CEO', 'Gerente General', 'Director Comercial'] },
-  { label: 'Solicitudes', path: '/solicitudes', icon: FileStack, roles: ['CEO', 'Gerente General', 'Director de Proyectos', 'Director Finanzas', 'Jefe de Obra'] },
-  { label: 'Gestión de Personal', path: '/rrhh', icon: Users, roles: ['CEO', 'Gerente General', 'RRHH'] },
-  { label: 'Gestión de Usuarios', path: '/usuarios', icon: UserCog, roles: ['CEO', 'Gerente General'] },
-];
-
-export const DynamicSidebar = () => {
+export const DynamicSidebar = ({ onNavigate }: DynamicSidebarProps) => {
   const { user, loading } = useAuth();
-
 
   if (loading) {
     return (
-      <aside className="h-full bg-sidebar border-r flex items-center justify-center">
-        <span className="text-sm text-muted-foreground">Cargando menú...</span>
+      <aside className="flex h-full w-full flex-col bg-sidebar-panel">
+        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
+          <BrandMark />
+          <BrandWordmark inverted />
+        </div>
+        <div className="space-y-3 px-5 py-6">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="h-9 animate-pulse rounded-lg bg-white/[0.06]" />
+          ))}
+        </div>
       </aside>
     );
   }
 
-  if (!user) return null; 
+  if (!user) return null;
 
-  const userRolNorm = normalize(user.rol);
-
-
-  const filteredItems =
-  userRolNorm === 'ceo' || userRolNorm === 'gerente general'
-      ? navItems
-      : navItems.filter(item =>
-          item.roles.some(r => normalize(r) === userRolNorm)
-        );
+  const groups = getVisibleNavGroups(user.rol);
 
   return (
-    <aside className="h-full bg-sidebar border-r">
-      <div className="p-6">
-        <h2 className="text-lg font-semibold text-sidebar-foreground mb-2">Navegación</h2>
-        <p className="text-xs text-muted-foreground capitalize">{user.rol}</p>
+    <aside className="flex h-full w-full flex-col bg-sidebar-panel text-sidebar-foreground">
+      <div className="flex items-center gap-3 border-b border-white/10 px-5 py-[14px]">
+        <BrandMark />
+        <BrandWordmark inverted />
       </div>
-      
-      <nav className="px-3 pb-4">
-        <ul className="space-y-1">
-          {filteredItems.map((item) => (
-            <li key={item.path}>
-              <NavLink
-                to={item.path}
-                className={({ isActive }) =>
-                  cn(
-                    "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium",
-                    isActive
-                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                      : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                  )
-                }
-              >
-                <item.icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+
+      <nav aria-label="Navegación principal" className="sidebar-scroll flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        {groups.map((group) => (
+          <div key={group.title}>
+            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">{group.title}</p>
+            <ul className="space-y-1">
+              {group.items.map((item) => (
+                <li key={item.path}>
+                  <NavLink
+                    to={item.path}
+                    onClick={onNavigate}
+                    className={({ isActive }) =>
+                      cn(
+                        "group relative flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition-colors",
+                        isActive
+                          ? "bg-white/[0.09] text-white"
+                          : "text-sidebar-foreground/80 hover:bg-white/[0.05] hover:text-white",
+                      )
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        {isActive && (
+                          <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-accent" />
+                        )}
+                        <item.icon
+                          className={cn(
+                            "h-4 w-4 shrink-0 transition-colors",
+                            isActive ? "text-brand-accent" : "text-sidebar-foreground/65 group-hover:text-brand",
+                          )}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
+
+      <div className="border-t border-white/10 px-5 py-4">
+        <div className="flex items-center gap-2 text-[11px] text-white/60">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400/70" />
+          </span>
+          Entorno de demostración · v1.0
+        </div>
+      </div>
     </aside>
   );
 };

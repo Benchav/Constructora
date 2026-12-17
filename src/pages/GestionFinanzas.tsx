@@ -1,6 +1,10 @@
 // src/pages/GestionFinanzas.tsx
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,7 +36,7 @@ import {
 import { Finanza, Proyecto } from '@/data/models'; // Asumiendo que Proyecto también está en models
 import apiClient from '@/lib/api';
 import { toast } from 'sonner';
-import { Plus, Pencil, Trash2, Search, TrendingUp, TrendingDown } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 // Define un tipo para el formulario para asegurar consistencia
@@ -314,14 +318,15 @@ const GestionFinanzas = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión Financiera</h1>
-            <p className="text-muted-foreground">Control de ingresos y costos por proyecto</p>
-          </div>
+        <PageHeader
+          icon={Wallet}
+          eyebrow="Finanzas y recursos"
+          title="Gestión Financiera"
+          description="Control de ingresos y costos por proyecto."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Movimiento
               </Button>
@@ -342,60 +347,58 @@ const GestionFinanzas = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* KPIs Financieros */}
         <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-success" />
-                Total Ingresos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-success">${totalIngresos.toLocaleString()}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <TrendingDown className="h-4 w-4 text-destructive" />
-                Total Costos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-destructive">${totalCostos.toLocaleString()}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Balance</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className={`text-2xl font-bold ${totalIngresos - totalCostos >= 0 ? 'text-success' : 'text-destructive'}`}>
-                ${(totalIngresos - totalCostos).toLocaleString()}
-              </p>
-            </CardContent>
-          </Card>
+          <KpiCard
+            label="Total ingresos"
+            value={`$${totalIngresos.toLocaleString()}`}
+            hint="Movimientos de ingreso"
+            icon={TrendingUp}
+            tone="success"
+            valueClassName="text-success"
+          />
+          <KpiCard
+            label="Total costos"
+            value={`$${totalCostos.toLocaleString()}`}
+            hint="Movimientos de costo"
+            icon={TrendingDown}
+            tone="destructive"
+            valueClassName="text-destructive"
+          />
+          <KpiCard
+            label="Balance"
+            value={`$${(totalIngresos - totalCostos).toLocaleString()}`}
+            hint="Ingresos menos costos"
+            icon={Wallet}
+            tone={totalIngresos - totalCostos >= 0 ? "primary" : "destructive"}
+            valueClassName={totalIngresos - totalCostos >= 0 ? "text-success" : "text-destructive"}
+          />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Movimientos Financieros</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Movimientos financieros</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredFinanzas.length} movimientos registrados</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
-                placeholder="Buscar por descripción o categoría..."
+                placeholder="Buscar por descripción o categoría…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
+                aria-label="Buscar movimientos"
               />
             </div>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando movimientos...</p>
+              <LoadingState variant="table" label="Cargando movimientos…" />
+            ) : filteredFinanzas.length === 0 ? (
+              <EmptyState icon={Wallet} title="Sin movimientos" description={searchTerm ? "No hay movimientos que coincidan con tu búsqueda." : "Registra el primer ingreso o costo para empezar el control financiero."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -413,20 +416,20 @@ const GestionFinanzas = () => {
                   <TableBody>
                     {filteredFinanzas.map((finanza) => (
                       <TableRow key={finanza.id}>
-                        <TableCell>{finanza.fecha ? new Date(finanza.fecha).toLocaleDateString('es-ES') : '-'}</TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">{finanza.fecha ? new Date(finanza.fecha).toLocaleDateString('es-ES') : '-'}</TableCell>
                         <TableCell>
-                          <Badge 
-                            variant={finanza.tipo === 'Ingreso' ? 'default' : 'secondary'}
-                            className={finanza.tipo === 'Ingreso' ? 'bg-success hover:bg-success/80' : 'bg-destructive hover:bg-destructive/80'}
+                          <Badge
+                            variant="outline"
+                            className={finanza.tipo === 'Ingreso' ? 'border-success/30 bg-success/10 text-success' : 'border-destructive/30 bg-destructive/10 text-destructive'}
                           >
                             {finanza.tipo}
                           </Badge>
                         </TableCell>
                         <TableCell>{proyectos.find(p => p.id === finanza.proyectoId)?.nombre ?? finanza.proyectoId}</TableCell>
                         <TableCell className="font-medium">{finanza.descripcion}</TableCell>
-                        <TableCell>{finanza.categoria || '-'}</TableCell>
+                        <TableCell className="text-muted-foreground">{finanza.categoria || '-'}</TableCell>
                         <TableCell className="text-right">
-                          <span className={`font-bold ${finanza.tipo === 'Ingreso' ? 'text-success' : 'text-destructive'}`}>
+                          <span className={`tabular whitespace-nowrap font-bold ${finanza.tipo === 'Ingreso' ? 'text-success' : 'text-destructive'}`}>
                             ${(Number(finanza.monto) || 0).toLocaleString()}
                           </span>
                         </TableCell>
@@ -436,13 +439,18 @@ const GestionFinanzas = () => {
                               variant="outline"
                               size="icon"
                               onClick={() => handleEdit(finanza)}
+                              title="Editar movimiento"
+                              aria-label="Editar movimiento"
                             >
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <Button
-                              variant="destructive"
+                              variant="outline"
                               size="icon"
+                              className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                               onClick={() => openDeleteDialog(finanza.id)}
+                              title="Eliminar movimiento"
+                              aria-label="Eliminar movimiento"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

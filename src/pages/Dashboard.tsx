@@ -1,16 +1,24 @@
 // src/pages/Dashboard.tsx
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import apiClient from '@/lib/api';
 import { toast } from 'sonner';
 import {
   Building2,
   Users,
-  AlertCircle,
-  TrendingUp,
   DollarSign,
   Package,
+  RefreshCw,
+  LayoutDashboard,
+  CheckCircle2,
+  ShieldAlert,
+  TrendingUp,
 } from 'lucide-react';
 import { Proyecto, Empleado, SolicitudDinero, SolicitudMaterial, Finanza } from '@/data/models';
 import {
@@ -61,6 +69,7 @@ const Dashboard = () => {
   const { user, loading: authLoading, canAccess } = useAuth();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
 
   // helper seguro para extraer data de PromiseSettledResult
   const safeGetData = <T,>(r: PromiseSettledResult<any>): T => {
@@ -202,24 +211,55 @@ const Dashboard = () => {
 
     fetchData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authLoading, canViewDashboard, user]);
+  }, [authLoading, canViewDashboard, user, reloadKey]);
 
-  // Si el usuario no tiene permiso para ver el dashboard mostramos mensaje claro
+  const fmtMoney = (value: number) => `$${Number(value || 0).toLocaleString("en-US")}`;
+  const fmtCompact = (value: number) => {
+    const abs = Math.abs(Number(value) || 0);
+    if (abs >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
+    if (abs >= 1_000) return `$${(value / 1_000).toFixed(0)}K`;
+    return `$${value}`;
+  };
+
+  const tooltipStyle = {
+    borderRadius: 12,
+    border: "1px solid hsl(var(--border))",
+    background: "hsl(var(--card))",
+    boxShadow: "0 12px 30px -12px hsl(222 47% 11% / 0.25)",
+    fontSize: 12,
+  } as const;
+
+  const header = (
+    <PageHeader
+      icon={LayoutDashboard}
+      eyebrow="Dirección"
+      title="Panel General"
+      description="Resumen operativo y financiero de todos tus proyectos."
+      actions={
+        <Button variant="outline" className="h-11 gap-2" onClick={() => setReloadKey((k) => k + 1)} disabled={loading}>
+          <RefreshCw className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+          Actualizar
+        </Button>
+      }
+    />
+  );
+
   if (!canViewDashboard && !authLoading) {
     return (
       <DashboardLayout>
         <div className="space-y-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard General</h1>
-            <p className="text-muted-foreground">Centro de comando ejecutivo</p>
-          </div>
-
+          {header}
           <Card>
-            <CardHeader>
-              <CardTitle>Acceso denegado</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-destructive">No tienes permisos para ver el dashboard. Consulta con el administrador.</p>
+            <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+                <ShieldAlert className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-display text-base font-semibold">Acceso restringido</p>
+                <p className="mt-1 max-w-md text-sm text-muted-foreground">
+                  Tu rol no tiene permisos para ver el panel general. Consulta con el administrador del sistema.
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -231,11 +271,12 @@ const Dashboard = () => {
     return (
       <DashboardLayout>
         <div className="space-y-6">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard General</h1>
-            <p className="text-muted-foreground">Centro de comando ejecutivo</p>
+          {header}
+          <LoadingState variant="cards" label="Cargando resumen ejecutivo…" />
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="h-80 animate-pulse rounded-2xl border border-border/60 bg-card" />
+            <div className="h-80 animate-pulse rounded-2xl border border-border/60 bg-card" />
           </div>
-          <p>Cargando datos...</p>
         </div>
       </DashboardLayout>
     );
@@ -245,191 +286,272 @@ const Dashboard = () => {
     return (
       <DashboardLayout>
         <div className="space-y-6">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard General</h1>
-          <p className="text-muted-foreground">No se pudieron cargar los datos.</p>
+          {header}
+          <EmptyState
+            icon={ShieldAlert}
+            title="No se pudieron cargar los datos"
+            description="Revisa tu conexión o vuelve a intentarlo en unos segundos."
+            action={<Button variant="outline" onClick={() => setReloadKey((k) => k + 1)}>Reintentar</Button>}
+          />
         </div>
       </DashboardLayout>
     );
   }
 
+  const totalPendientes = data.solicitudesDineroPendientes + data.solicitudesMaterialesPendientes;
+
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard General</h1>
-          <p className="text-muted-foreground">Centro de comando ejecutivo</p>
+        {header}
+
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <KpiCard label="Proyectos activos" value={data.proyectosActivos} hint="En ejecución" icon={Building2} tone="primary" />
+          <KpiCard label="Empleados totales" value={data.totalEmpleados} hint="Activos en proyectos" icon={Users} tone="success" />
+          <KpiCard
+            label="Solicitudes de dinero"
+            value={data.solicitudesDineroPendientes}
+            hint={data.solicitudesDineroPendientes > 0 ? "Pendientes de aprobación" : "Sin pendientes"}
+            icon={DollarSign}
+            tone="warning"
+          />
+          <KpiCard
+            label="Solicitudes de materiales"
+            value={data.solicitudesMaterialesPendientes}
+            hint={data.solicitudesMaterialesPendientes > 0 ? "Pendientes de aprobación" : "Sin pendientes"}
+            icon={Package}
+            tone="primary"
+          />
         </div>
 
-        {/* KPIs */}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 lg:grid-cols-2">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Proyectos Activos</CardTitle>
-              <Building2 className="h-5 w-5 text-primary" />
+            <CardHeader className="flex-row items-center justify-between space-y-0">
+              <div>
+                <CardTitle>Rentabilidad por proyecto</CardTitle>
+                <p className="mt-1 text-sm text-muted-foreground">Ingresos menos costos registrados</p>
+              </div>
+              <span className="hidden rounded-lg bg-primary/10 p-2 text-primary sm:flex">
+                <TrendingUp className="h-4 w-4" />
+              </span>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-foreground">{data.proyectosActivos}</div>
-              <p className="text-xs text-success mt-1">
-                <TrendingUp className="inline h-3 w-3 mr-1" />
-                En desarrollo
-              </p>
+              {data.rentabilidadProyectos.length === 0 ? (
+                <EmptyState
+                  icon={Building2}
+                  title="Sin proyectos registrados"
+                  description="Agrega un proyecto para ver su rentabilidad."
+                  className="border-0 bg-transparent py-10"
+                />
+              ) : (
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart data={data.rentabilidadProyectos} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                    <XAxis
+                      dataKey="nombre"
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                      dy={8}
+                    />
+                    <YAxis
+                      width={56}
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                      tickFormatter={(v) => fmtCompact(Number(v))}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "hsl(var(--muted) / 0.6)" }}
+                      contentStyle={tooltipStyle}
+                      formatter={(value: any) => [fmtMoney(Number(value)), "Rentabilidad"]}
+                    />
+                    <Bar dataKey="rentabilidad" radius={[6, 6, 0, 0]} maxBarSize={64}>
+                      {data.rentabilidadProyectos.map((entry, index) => (
+                        <Cell
+                          key={`bar-${index}`}
+                          fill={Number(entry.rentabilidad) >= 0 ? "hsl(var(--primary))" : "hsl(var(--destructive))"}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Empleados Totales</CardTitle>
-              <Users className="h-5 w-5 text-chart-3" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-foreground">{data.totalEmpleados}</div>
-              <p className="text-xs text-muted-foreground mt-1">Activos en proyectos</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Solicitudes Dinero</CardTitle>
-              <DollarSign className="h-5 w-5 text-warning" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-foreground">{data.solicitudesDineroPendientes}</div>
-              <p className="text-xs text-warning mt-1">
-                <AlertCircle className="inline h-3 w-3 mr-1" />
-                Pendientes
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Solicitudes Materiales</CardTitle>
-              <Package className="h-5 w-5 text-accent" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-foreground">{data.solicitudesMaterialesPendientes}</div>
-              <p className="text-xs text-warning mt-1">
-                <AlertCircle className="inline h-3 w-3 mr-1" />
-                Pendientes
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Gráficos (Layout de 2 columnas) */}
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Gráfico 1: Rentabilidad (Barra) */}
           <Card>
             <CardHeader>
-              <CardTitle>Rentabilidad por Proyecto</CardTitle>
+              <CardTitle>Distribución de empleados</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">Personal asignado por proyecto</p>
             </CardHeader>
             <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={data.rentabilidadProyectos}>
-                  <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                  <XAxis dataKey="nombre" className="text-xs" />
-                  <YAxis className="text-xs" />
-                  <Tooltip />
-                  <Bar dataKey="rentabilidad" fill="hsl(var(--primary))" />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-
-          {/* Gráfico 2: Distribución (Torta) */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Distribución de Empleados</CardTitle>
-            </CardHeader>
-            <CardContent className="flex items-center justify-center">
-              <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                  <Pie
-                    data={data.distribucionEmpleados}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                    outerRadius={100} // Ajustado a 100 para más espacio
-                    fill="#8884d8"
-                    dataKey="value"
-                  >
+              {data.distribucionEmpleados.length === 0 ? (
+                <EmptyState
+                  icon={Users}
+                  title="Sin personal asignado"
+                  description="Asigna empleados a un proyecto para ver la distribución."
+                  className="border-0 bg-transparent py-10"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-4 sm:flex-row">
+                  <div className="relative w-full min-w-0 flex-1">
+                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="tabular font-display text-2xl font-bold leading-none text-foreground">
+                        {data.distribucionEmpleados.reduce((sum, item) => sum + item.value, 0)}
+                      </span>
+                      <span className="mt-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">empleados</span>
+                    </div>
+                    <ResponsiveContainer width="100%" height={260}>
+                      <PieChart>
+                        <Pie
+                          data={data.distribucionEmpleados}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={58}
+                          outerRadius={88}
+                          paddingAngle={3}
+                          dataKey="value"
+                          strokeWidth={0}
+                        >
+                          {data.distribucionEmpleados.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip
+                          contentStyle={tooltipStyle}
+                          formatter={(value: any, name: any) => [`${value} empleados`, name]}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <ul className="w-full space-y-2 sm:w-40">
                     {data.distribucionEmpleados.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      <li key={entry.name} className="flex items-center justify-between gap-3 text-sm">
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-full"
+                            style={{ background: COLORS[index % COLORS.length] }}
+                          />
+                          <span className="truncate text-muted-foreground">{entry.name}</span>
+                        </span>
+                        <span className="tabular font-semibold text-foreground">{entry.value}</span>
+                      </li>
                     ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
+                  </ul>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
 
-        {/* Gráfico 3: Flujo de Caja (Línea) */}
         <Card>
           <CardHeader>
-            <CardTitle>Flujo de Caja (Últimos 6 Meses)</CardTitle>
+            <CardTitle>Flujo de caja · últimos 6 meses</CardTitle>
+            <p className="mt-1 text-sm text-muted-foreground">Comparativo de ingresos y costos por mes</p>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={data.flujoCaja}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
-                <XAxis dataKey="mes" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="ingresos" stroke="hsl(var(--success))" strokeWidth={2} />
-                <Line type="monotone" dataKey="costos" stroke="hsl(var(--destructive))" strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
+            {data.flujoCaja.length === 0 ? (
+              <EmptyState
+                icon={DollarSign}
+                title="Sin movimientos financieros"
+                description="Registra ingresos y costos para ver la evolución del flujo de caja."
+                className="border-0 bg-transparent py-10"
+              />
+            ) : (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={data.flujoCaja} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                  <XAxis
+                    dataKey="mes"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                    dy={8}
+                  />
+                  <YAxis
+                    width={56}
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                    tickFormatter={(v) => fmtCompact(Number(v))}
+                  />
+                  <Tooltip
+                    contentStyle={tooltipStyle}
+                    formatter={(value: any, name: any) => [fmtMoney(Number(value)), name === "ingresos" ? "Ingresos" : "Costos"]}
+                  />
+                  <Legend
+                    wrapperStyle={{ fontSize: 12, paddingTop: 8 }}
+                    formatter={(value) => (value === "ingresos" ? "Ingresos" : "Costos")}
+                  />
+                  <Line type="monotone" dataKey="ingresos" stroke="hsl(var(--success))" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="costos" stroke="hsl(var(--destructive))" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            )}
           </CardContent>
         </Card>
 
-        {/* Solicitudes Críticas */}
         <Card>
-          <CardHeader>
-            <CardTitle>Solicitudes Críticas Pendientes</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              <div>
-                <h4 className="font-semibold mb-2 text-sm text-muted-foreground">Solicitudes de Dinero</h4>
-                <div className="space-y-2">
-                  {data.ultimasSolicitudesDinero.length > 0 ? (
-                    data.ultimasSolicitudesDinero.map((sol) => (
-                      <div key={sol.id} className="flex justify-between items-center p-3 bg-secondary rounded-lg">
-                        <div>
-                          <p className="font-medium text-sm">{sol.motivo}</p>
-                          <p className="text-xs text-muted-foreground">{sol.solicitante}</p>
-                        </div>
-                        <span className="font-bold text-warning">${sol.monto?.toLocaleString?.() ?? sol.monto}</span>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="text-sm text-muted-foreground italic">No hay solicitudes de dinero pendientes.</p>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-semibold mb-2 text-sm text-muted-foreground">Solicitudes de Materiales</h4>
-                <div className="space-y-2">
-                  {data.ultimasSolicitudesMateriales.length > 0 ? (
-                    data.ultimasSolicitudesMateriales.map((sol) => (
-                      <div key={sol.id} className="flex justify-between items-center p-3 bg-secondary rounded-lg">
-                        <div>
-                          <p className="font-medium text-sm">{sol.item}</p>
-                          <p className="text-xs text-muted-foreground">{sol.solicitante}</p>
-                        </div>
-                        <span className="font-bold text-accent">{sol.cantidad ?? '—'} unidades</span>
-                      </div>
-                    ))
-                  ) : (
-                     <p className="text-sm text-muted-foreground italic">No hay solicitudes de materiales pendientes.</p>
-                  )}
-                </div>
-              </div>
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div>
+              <CardTitle>Solicitudes pendientes</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">Últimas solicitudes esperando aprobación</p>
             </div>
+            <span className="rounded-full bg-warning/10 px-2.5 py-1 text-xs font-semibold text-warning">
+              {totalPendientes} pendientes
+            </span>
+          </CardHeader>
+          <CardContent className="grid gap-6 md:grid-cols-2">
+            <section>
+              <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <DollarSign className="h-3.5 w-3.5" /> Solicitudes de dinero
+              </h4>
+              {data.ultimasSolicitudesDinero.length > 0 ? (
+                <ul className="space-y-2.5">
+                  {data.ultimasSolicitudesDinero.map((sol) => (
+                    <li key={sol.id} className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-muted/30 p-3.5">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-foreground">{sol.motivo}</p>
+                        <p className="truncate text-xs text-muted-foreground">{sol.solicitante}</p>
+                      </div>
+                      <span className="tabular whitespace-nowrap text-sm font-bold text-warning">
+                        {fmtMoney(Number(sol.monto))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-4 text-sm text-muted-foreground">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> Sin solicitudes de dinero pendientes.
+                </div>
+              )}
+            </section>
+
+            <section>
+              <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Package className="h-3.5 w-3.5" /> Solicitudes de materiales
+              </h4>
+              {data.ultimasSolicitudesMateriales.length > 0 ? (
+                <ul className="space-y-2.5">
+                  {data.ultimasSolicitudesMateriales.map((sol) => (
+                    <li key={sol.id} className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-muted/30 p-3.5">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-foreground">{sol.item}</p>
+                        <p className="truncate text-xs text-muted-foreground">{sol.solicitante}</p>
+                      </div>
+                      <span className="tabular whitespace-nowrap text-sm font-bold text-primary">
+                        {sol.cantidad ?? "—"} uds
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex items-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-4 text-sm text-muted-foreground">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> Sin solicitudes de materiales pendientes.
+                </div>
+              )}
+            </section>
           </CardContent>
         </Card>
       </div>

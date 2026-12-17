@@ -2,6 +2,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,7 +36,7 @@ import {
 import { InventarioItem, Proyecto } from '@/data/models';
 import apiClient from '@/lib/api'; // Importar apiClient
 import { useAuth } from '@/hooks/useAuth'; // Estandarizado a @/hooks/useAuth
-import { Plus, Pencil, Trash2, Search, ArrowUp, ArrowDown } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, ArrowUp, ArrowDown, ShoppingCart, Package, AlertTriangle, Boxes } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
@@ -253,14 +257,15 @@ const GestionInventario = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Inventario</h1>
-            <p className="text-muted-foreground">Administre el inventario de la obra</p>
-          </div>
+        <PageHeader
+          icon={ShoppingCart}
+          eyebrow="Operación de obra"
+          title="Inventario de Mi Obra"
+          description="Administra los materiales disponibles en la obra."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Item
               </Button>
@@ -305,21 +310,42 @@ const GestionInventario = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          }
+        />
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <KpiCard label="Items registrados" value={inventarioFiltrado.length} hint="Materiales en este inventario" icon={Package} tone="primary" />
+          <KpiCard
+            label="Stock crítico"
+            value={inventarioFiltrado.filter((i) => (i.stock ?? 0) < 20).length}
+            hint="Menos de 20 unidades"
+            icon={AlertTriangle}
+            tone="destructive"
+          />
+          <KpiCard
+            label="Unidades en stock"
+            value={inventarioFiltrado.reduce((sum, i) => sum + (i.stock ?? 0), 0).toLocaleString()}
+            hint="Suma de existencias"
+            icon={Boxes}
+            tone="warning"
+          />
         </div>
-        
-        {/* Card de la Tabla */}
+
         <Card>
-          <CardHeader>
-            <CardTitle>Inventario de la Obra</CardTitle>
-            <div className="flex flex-col sm:flex-row gap-4 mt-4">
-              {/* Búsqueda (de Archivo 1) */}
+          <CardHeader className="flex flex-col gap-3 space-y-0">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <CardTitle>Inventario de la obra</CardTitle>
+              <p className="text-sm text-muted-foreground">{inventarioFiltrado.length} items visibles</p>
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
                 <Input
-                  placeholder="Buscar item..."
+                  placeholder="Buscar item…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
+                  aria-label="Buscar items del inventario"
                 />
               </div>
               {/* Selector de Proyecto (de Archivo 2) */}
@@ -344,7 +370,9 @@ const GestionInventario = () => {
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando inventario...</p>
+              <LoadingState variant="table" label="Cargando inventario…" />
+            ) : inventarioFiltrado.length === 0 ? (
+              <EmptyState icon={Package} title="Sin materiales" description={searchTerm ? "No hay items que coincidan con tu búsqueda." : "Agrega el primer material para empezar a controlar el inventario de la obra."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -358,17 +386,23 @@ const GestionInventario = () => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {inventarioFiltrado.length > 0 ? (
-                      inventarioFiltrado.map((item) => {
+                    {inventarioFiltrado.map((item) => {
                         const stock = item.stock ?? 0;
                         return (
                           <TableRow key={item.id}>
                             <TableCell className="font-medium">{item.item}</TableCell>
                             <TableCell>{item.unidad}</TableCell>
-                            <TableCell className="font-bold text-lg">{stock}</TableCell>
+                            <TableCell className="tabular text-base font-bold">{stock}</TableCell>
                             <TableCell>
-                              <Badge variant={stock < 20 ? 'destructive' : stock < 50 ? 'default' : 'secondary'}
-                                className={stock < 50 && stock >= 20 ? 'bg-warning text-warning-foreground' : ''}
+                              <Badge
+                                variant="outline"
+                                className={
+                                  stock < 20
+                                    ? 'border-destructive/30 bg-destructive/10 text-destructive'
+                                    : stock < 50
+                                      ? 'border-warning/30 bg-warning/10 text-warning'
+                                      : 'border-success/30 bg-success/10 text-success'
+                                }
                               >
                                 {stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal'}
                               </Badge>
@@ -379,7 +413,8 @@ const GestionInventario = () => {
                                   variant="outline"
                                   size="icon"
                                   onClick={() => handleStockChange(item.id, 10)} // Asumiendo +10
-                                  title="Entrada"
+                                  title="Entrada (+10)"
+                                  aria-label="Registrar entrada de 10 unidades"
                                 >
                                   <ArrowUp className="h-4 w-4 text-success" />
                                 </Button>
@@ -387,36 +422,22 @@ const GestionInventario = () => {
                                   variant="outline"
                                   size="icon"
                                   onClick={() => handleStockChange(item.id, -10)} // Asumiendo -10
-                                  title="Salida"
+                                  title="Salida (-10)"
+                                  aria-label="Registrar salida de 10 unidades"
                                 >
                                   <ArrowDown className="h-4 w-4 text-destructive" />
                                 </Button>
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  onClick={() => handleEdit(item)}
-                                >
+                                <Button variant="outline" size="icon" onClick={() => handleEdit(item)} title="Editar item" aria-label="Editar item">
                                   <Pencil className="h-4 w-4" />
                                 </Button>
-                                <Button
-                                  variant="destructive"
-                                  size="icon"
-                                  onClick={() => openDeleteDialog(item.id)}
-                                >
+                                <Button variant="outline" size="icon" className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive" onClick={() => openDeleteDialog(item.id)} title="Eliminar item" aria-label="Eliminar item">
                                   <Trash2 className="h-4 w-4" />
                                 </Button>
                               </div>
                             </TableCell>
                           </TableRow>
                         );
-                      })
-                    ) : (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground">
-                          No hay elementos en inventario para este proyecto.
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    })}
                   </TableBody>
                 </Table>
               </div>

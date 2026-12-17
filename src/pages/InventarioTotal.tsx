@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -20,7 +24,7 @@ import {
 import { InventarioItem, Proyecto } from '@/data/models';
 import apiClient from '@/lib/api';
 import { toast } from 'sonner';
-import { Search, Package, AlertTriangle } from 'lucide-react';
+import { Search, Package, AlertTriangle, Boxes, Layers } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 // Nota: 'Building2' del Archivo 2 no se usó en la versión final de la UI (Archivo 1),
 // así que lo omití para alinearme con el diseño del Archivo 1.
@@ -87,61 +91,41 @@ const InventarioTotal = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Inventario Total de la Empresa</h1>
-          <p className="text-muted-foreground">Vista consolidada del inventario en todos los proyectos</p>
-        </div>
+        <PageHeader
+          icon={Package}
+          eyebrow="Finanzas y recursos"
+          title="Inventario Total de la Empresa"
+          description="Vista consolidada del inventario en todos los proyectos."
+        />
 
-        {/* KPIs (del Archivo 1, usando datos de API) */}
         <div className="grid gap-4 md:grid-cols-3">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Package className="h-4 w-4 text-primary" />
-                Total de Items
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-foreground">{totalItems}</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-destructive" />
-                Items Críticos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-destructive">{itemsCriticos}</p>
-              <p className="text-xs text-muted-foreground mt-1">Stock menor a 20</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Unidades Totales</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-foreground">{valorTotal.toLocaleString()}</p>
-            </CardContent>
-          </Card>
+          <KpiCard label="Total de items" value={totalItems} hint="Registros en inventario" icon={Layers} tone="primary" />
+          <KpiCard
+            label="Items críticos"
+            value={itemsCriticos}
+            hint="Stock menor a 20"
+            icon={AlertTriangle}
+            tone="destructive"
+            valueClassName={itemsCriticos > 0 ? "text-destructive" : undefined}
+          />
+          <KpiCard label="Unidades totales" value={valorTotal.toLocaleString()} hint="Suma de existencias" icon={Boxes} tone="warning" />
         </div>
 
-        {/* Card de la Tabla (del Archivo 1) */}
         <Card>
-          <CardHeader>
-            <CardTitle>Inventario Consolidado</CardTitle>
-            {/* Filtros (del Archivo 1) */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-4">
+          <CardHeader className="flex flex-col gap-3 space-y-0">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <CardTitle>Inventario consolidado</CardTitle>
+              <p className="text-sm text-muted-foreground">{filteredInventario.length} de {inventario.length} items</p>
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
                 <Input
-                  placeholder="Buscar item..."
+                  placeholder="Buscar item…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
+                  aria-label="Buscar items"
                 />
               </div>
               {/* Select (del Archivo 1, usando 'proyectos' de API) */}
@@ -161,11 +145,12 @@ const InventarioTotal = () => {
           <CardContent>
             {/* Lógica de Carga (del Archivo 2) */}
             {loading ? (
-              <p>Cargando inventario total...</p>
+              <LoadingState variant="table" label="Cargando inventario…" />
             ) : inventario.length === 0 ? (
-              <p className="text-muted-foreground">No hay registros de inventario.</p>
+              <EmptyState icon={Package} title="Sin registros de inventario" description="Cuando haya materiales registrados en las obras aparecerán aquí." />
+            ) : filteredInventario.length === 0 ? (
+              <EmptyState icon={Search} title="Sin resultados" description="No hay items que coincidan con los filtros seleccionados." />
             ) : (
-              // Tabla (del Archivo 1, usando 'filteredInventario')
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
@@ -188,11 +173,18 @@ const InventarioTotal = () => {
                             {proyectos.find(p => p.id === item.proyectoId)?.nombre ?? "N/A"}
                           </TableCell>
                           <TableCell>{item.unidad ?? "N/A"}</TableCell>
-                          <TableCell className="font-bold text-lg">{stock}</TableCell>
+                          <TableCell className="tabular text-base font-bold">{stock}</TableCell>
                           <TableCell>
                             {/* Lógica de Badge (combinando ambas versiones para robustez) */}
-                            <Badge variant={stock < 20 ? 'destructive' : stock < 50 ? 'default' : 'secondary'}
-                              className={stock < 20 ? undefined : stock < 50 ? 'bg-warning text-warning-foreground' : undefined}
+                            <Badge
+                              variant="outline"
+                              className={
+                                stock < 20
+                                  ? 'border-destructive/30 bg-destructive/10 text-destructive'
+                                  : stock < 50
+                                    ? 'border-warning/30 bg-warning/10 text-warning'
+                                    : 'border-success/30 bg-success/10 text-success'
+                              }
                             >
                               {stock < 20 ? 'Crítico' : stock < 50 ? 'Bajo' : 'Normal'}
                             </Badge>

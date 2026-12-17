@@ -2,6 +2,11 @@
 import React, { useState, useEffect } from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { KpiCard } from '@/components/ui/kpi-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingState } from '@/components/ui/loading-state';
+import { getInitials } from '@/components/layout/nav-items';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -281,14 +286,15 @@ const GestionRRHH = () => {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">Gestión de Recursos Humanos</h1>
-            <p className="text-muted-foreground">Administre el personal de la empresa</p>
-          </div>
+        <PageHeader
+          icon={Users}
+          eyebrow="Administración"
+          title="Gestión de Recursos Humanos"
+          description="Administra el personal de la empresa y su asignación a proyectos."
+          actions={
           <Dialog open={isCreateOpen} onOpenChange={handleCreateOpenChange}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
+              <Button className="h-11 gap-2">
                 <Plus className="h-4 w-4" />
                 Nuevo Empleado
               </Button>
@@ -309,50 +315,36 @@ const GestionRRHH = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
-        </div>
+          }
+        />
 
-        {/* KPIs RRHH */}
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Users className="h-4 w-4 text-primary" />
-                Total Empleados
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-foreground">{empleados.length}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-success" /> {/* Icono añadido */}
-                Nómina Total Mensual
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-bold text-success">${totalNomina.toLocaleString()}</p>
-            </CardContent>
-          </Card>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <KpiCard label="Total empleados" value={empleados.length} hint="Personal registrado" icon={Users} tone="primary" />
+          <KpiCard label="Nómina total mensual" value={`$${totalNomina.toLocaleString()}`} hint="Suma de salarios" icon={DollarSign} tone="success" valueClassName="text-success" />
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Lista de Empleados</CardTitle>
-            <div className="relative mt-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle>Lista de empleados</CardTitle>
+              <p className="mt-1 text-sm text-muted-foreground">{filteredEmpleados.length} empleados</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
               <Input
-                placeholder="Buscar por nombre o puesto..."
+                placeholder="Buscar por nombre o puesto…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
+                aria-label="Buscar empleados"
               />
             </div>
           </CardHeader>
           <CardContent>
             {loading ? (
-              <p>Cargando empleados...</p>
+              <LoadingState variant="table" label="Cargando empleados…" />
+            ) : filteredEmpleados.length === 0 ? (
+              <EmptyState icon={Users} title="Sin empleados" description={searchTerm ? "No hay empleados que coincidan con tu búsqueda." : "Agrega el primer empleado para gestionar la nómina y asignaciones."} />
             ) : (
               <div className="overflow-x-auto">
                 <Table>
@@ -368,25 +360,31 @@ const GestionRRHH = () => {
                   <TableBody>
                     {filteredEmpleados.map((empleado) => (
                       <TableRow key={empleado.id}>
-                        <TableCell className="font-medium">{empleado.nombre}</TableCell>
-                        <TableCell>{empleado.puesto}</TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
+                              {getInitials(empleado.nombre)}
+                            </span>
+                            <span className="font-medium">{empleado.nombre}</span>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">{empleado.puesto}</TableCell>
                         <TableCell>
                           {getProjectName(empleado.proyectoAsignadoId)}
                         </TableCell>
-                        <TableCell className="text-right font-bold">${(Number(empleado.salario) || 0).toLocaleString()}</TableCell>
+                        <TableCell className="tabular whitespace-nowrap text-right font-bold">${(Number(empleado.salario) || 0).toLocaleString()}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              onClick={() => handleEdit(empleado)}
-                            >
+                            <Button variant="outline" size="icon" onClick={() => handleEdit(empleado)} title="Editar empleado" aria-label="Editar empleado">
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <Button
-                              variant="destructive"
+                              variant="outline"
                               size="icon"
+                              className="text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive"
                               onClick={() => openDeleteDialog(empleado.id)}
+                              title="Eliminar empleado"
+                              aria-label="Eliminar empleado"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
