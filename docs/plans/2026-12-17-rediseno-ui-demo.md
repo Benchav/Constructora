@@ -41,7 +41,7 @@ Capturas en vivo a 1440 px (usuario demo `ceo` / `123`) guardadas en `~/workspac
 - [x] **E3. Dashboard** — `pages/Dashboard.tsx`.
   - Aceptación: 4 KPIs con `KpiCard`, gráficos sin recorte de eje, estados vacíos y skeleton; datos reales intactos.
 - [x] **E4. Proyectos y portafolio** — `Proyectos.tsx`, `ProyectoDetalle.tsx`, `Portafolio.tsx`, `MiProyecto.tsx`.
-- [ ] **E5. Finanzas y recursos** — `GestionFinanzas.tsx`, `GestionCompras.tsx`, `InventarioTotal.tsx`, `GestionInventario.tsx`.
+- [x] **E5. Finanzas y recursos** — `GestionFinanzas.tsx`, `GestionCompras.tsx`, `InventarioTotal.tsx`, `GestionInventario.tsx`.
 - [ ] **E6. Operación de obra** — `GestionReportes.tsx`, `GestionPlanos.tsx`, `GestionCalidad.tsx`, `GestionSeguridad.tsx`.
 - [ ] **E7. Comercial y administración** — `GestionLicitaciones.tsx`, `Solicitudes.tsx`, `GestionRRHH.tsx`, `GestionUsuarios.tsx`.
 - [ ] **E8. QA y cierre** — `tsc`, `npm run build`, QA real en navegador 1440/390 (overflow, targets, foco, contraste), preview deploy de Vercel y verificación de URL. Merge a `main` + push solo con confirmación del usuario.
